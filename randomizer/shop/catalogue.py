@@ -5,10 +5,12 @@ from functools import lru_cache
 from randomizer.config.schema import StaticConfigError
 from randomizer.rewards.arsenal import arsenal_tier_for_tech_level
 from randomizer.rewards.catalogue import (
+    ALWAYS_AVAILABLE_TECH_IDS,
     BUFF_TARGETS,
     REWARD_POOL,
     buff_stack_limit,
     canonical_reward,
+    linked_buff_variant_ids,
     unit_role_equivalents,
 )
 from randomizer.rewards.rules import tech_ids_for_rewards
@@ -264,6 +266,33 @@ def shop_catalogue():
 @lru_cache(maxsize=1)
 def shop_catalogue_by_reward_id():
     return {entry.reward_id: entry for entry in shop_catalogue()}
+
+
+def shop_entry_excluded(entry, settings):
+    """Apply the slot's Advanced exclusions to locally sourced Shop rewards."""
+    if not settings or entry is None:
+        return False
+    target = entry.target_id
+    if entry.reward_type is ShopRewardType.UNIT_ACCESS:
+        excluded_units = settings.get('excluded_unit_access_ids', ())
+        return bool(excluded_units and tech_ids_for_rewards(
+            [canonical_reward_for_id(entry.reward_id)]
+        ).intersection(excluded_units))
+    if entry.reward_type is ShopRewardType.UNIT_BUFF:
+        excluded_units = settings.get('excluded_unit_access_ids', ())
+        if (excluded_units and target not in ALWAYS_AVAILABLE_TECH_IDS
+                and linked_buff_variant_ids(target).intersection(excluded_units)):
+            return True
+        excluded_buffs = settings.get('excluded_unit_buff_types', {}).get(target, ())
+        return bool(excluded_buffs and canonical_reward_for_id(
+            entry.reward_id
+        ).get('buff_type') in excluded_buffs)
+    if target in settings.get('excluded_superweapon_ids', ()):
+        return True
+    excluded_buffs = settings.get('excluded_power_buff_types', {}).get(target, ())
+    return bool(excluded_buffs and canonical_reward_for_id(
+        entry.reward_id
+    ).get('power_buff_type') in excluded_buffs)
 
 
 def shop_entry_available(

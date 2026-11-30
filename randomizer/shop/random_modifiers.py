@@ -1,6 +1,9 @@
 from hashlib import sha256
 
-from .catalogue import canonical_reward_for_id, catalogue_entry, shop_catalogue, shop_entry_available
+from .catalogue import (
+    canonical_reward_for_id, catalogue_entry, shop_catalogue,
+    shop_entry_available, shop_entry_excluded,
+)
 from .config import SHOP_CONFIG
 from .model import ShopRewardType
 from .modifiers import modifier_allows_shop_offer, modifier_effects, modifier_shop_faction
@@ -19,10 +22,6 @@ def random_access_candidates(run, *, mutation=False):
         run.reward_settings.get('shop_faction_filter') or run.campaign_filter,
         run_key=f'{run.seed}:{run.run_id}',
     )
-    excluded = {
-        str(item).upper()
-        for item in run.reward_settings.get('excluded_unit_access_ids', ())
-    }
     for entry in shop_catalogue():
         if entry.reward_type not in {
             ShopRewardType.UNIT_ACCESS, ShopRewardType.POWER_ACCESS,
@@ -33,7 +32,7 @@ def random_access_candidates(run, *, mutation=False):
             entry, reward, run.modifiers, automatic=True,
         ):
             continue
-        if entry.reward_type is ShopRewardType.UNIT_ACCESS and entry.target_id in excluded:
+        if shop_entry_excluded(entry, run.reward_settings):
             continue
         if shop_entry_available(
             entry,
@@ -110,7 +109,7 @@ def random_training_entry(run, loadout):
             entry, canonical_reward_for_id(entry.reward_id), run.modifiers, automatic=True,
         ):
             continue
-        if not shop_entry_available(
+        if shop_entry_excluded(entry, run.reward_settings) or not shop_entry_available(
             entry, campaign_filter=(
                 'All Campaigns' if effects['rotate_shop_faction'] else faction
             ), reward_mode=run.reward_mode, strict_faction=True,
