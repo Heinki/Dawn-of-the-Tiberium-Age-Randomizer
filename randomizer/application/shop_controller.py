@@ -664,6 +664,8 @@ class ShopController(ShopPolishController):
                         and reward.get('power_category') == 'aid'
                     ):
                         updated = dict(reward)
+                        # Keep the launch-only factor through power buff normalization.
+                        updated['_runtime_canonical'] = True
                         updated['superweapon_recharge_multiplier'] = (
                             float(updated.get(
                                 'superweapon_recharge_multiplier', 1.0
