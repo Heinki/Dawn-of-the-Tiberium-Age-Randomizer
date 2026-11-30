@@ -877,9 +877,8 @@ class WindowController(GameModeNavigationController):
                 card['ease_button'].grid_configure(
                     row=0, column=1, padx=(3, 0), pady=0
                 )
-        self.shop_message_label.configure(wraplength=max(220, width - 140))
 
-        header_columns = 1 if logical_width < 520 else 3 if compact else 6
+        header_columns = 2 if logical_width < 520 else 3 if compact else 6
         for column in range(6):
             self.shop_header_frame.columnconfigure(
                 column, weight=1 if column < header_columns else 0

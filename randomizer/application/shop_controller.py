@@ -1054,9 +1054,9 @@ class ShopController(ShopPolishController):
                         and random_training_entry(run, self.effective_shop_run(run)) is not None
                     ) else 'disabled',
                 )
-                button.pack(side='left', padx=(12, 0))
+                button.grid(row=1, column=0, columnspan=2, sticky='w', pady=(4, 0))
             else:
-                button.pack_forget()
+                button.grid_remove()
         if run is None:
             self.shop_stage_var.set(
                 f'Stage — / {self.next_shop_run_length()}' if self.next_shop_run_length() else 'Campaign: ALL missions'
