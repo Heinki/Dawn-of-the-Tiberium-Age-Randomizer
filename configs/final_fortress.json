@@ -6902,13 +6902,13 @@
                   "NUKE",
                   "PYLE",
                   "TDPROC",
-                  "HQ"
+                  "COMM"
                 ],
                 "Nod": [
                   "NUKE",
                   "HAND",
                   "TDPROC",
-                  "HQ"
+                  "NHQ"
                 ],
                 "Allies": [
                   "RAPOWR",
@@ -6933,14 +6933,14 @@
                   "NUKE",
                   "PYLE",
                   "TDPROC",
-                  "HQ",
+                  "COMM",
                   "WEAP"
                 ],
                 "Nod": [
                   "NUKE",
                   "HAND",
                   "TDPROC",
-                  "HQ",
+                  "NHQ",
                   "AFLD"
                 ],
                 "Allies": [
