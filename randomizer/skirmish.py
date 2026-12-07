@@ -7,6 +7,7 @@ from pathlib import Path
 import random
 
 from randomizer.core.storage import atomic_write_text
+from randomizer.skirmish_factions import is_multiplayer_map, supports_progression_skirmish
 from randomizer.maps.ini import IniLines, merge_ini_section_values, all_section_value_maps, section_value_map_preserve
 
 
@@ -72,9 +73,8 @@ def discover_maps(root, *, cache=None, accept_path=None, allow_legacy=False):
                 continue
             try:
                 rows = all_section_value_maps_preserve(source.read_bytes().decode('latin-1').splitlines())
-                if rows.get('Basic', {}).get('MultiplayerOnly', 'yes').casefold() in ('no', 'false', '0'):
+                if not is_multiplayer_map(root, source, rows):
                     continue
-                from randomizer.skirmish_factions import supports_progression_skirmish
                 eligible = supports_progression_skirmish(root, {'path': str(source.resolve())}, rows=rows)
                 if not eligible and not allow_legacy:
                     continue
@@ -154,7 +154,7 @@ def prepare_game(root, definition, rewards, settings, *, country, color, opponen
     if len(definition['starts']) < 2:
         raise ValueError('Skirmish map requires two start positions.')
     rows = all_section_value_maps_preserve(source.read_bytes().decode('latin-1').splitlines())
-    if rows.get('Basic', {}).get('MultiplayerOnly', 'yes').casefold() in ('no', 'false', '0'):
+    if not is_multiplayer_map(root, source, rows):
         raise ValueError('Progression Skirmish requires a multiplayer map.')
     waypoints = rows.get('Waypoints', {})
     starts = {index: divmod(int(waypoints[str(index)]), 1000)

@@ -20,6 +20,18 @@ def _map_catalogue(path):
 
 
 
+def is_multiplayer_map(root, source, rows):
+    """Use DTA's lobby catalogue when the map editor sets MultiplayerOnly=no."""
+    flag = rows.get('Basic', {}).get('MultiplayerOnly', 'yes').casefold()
+    if flag not in ('no', 'false', '0'):
+        return True
+    root = Path(root).resolve()
+    relative = source.resolve().relative_to(root).with_suffix('').as_posix().casefold()
+    catalogue = _map_catalogue(root / 'INI' / 'MPMaps.ini')
+    return any(relative == entry.replace('\\', '/').casefold()
+               for entry in catalogue.get('multimaps', {}).values())
+
+
 def supports_progression_skirmish(root, definition, *, rows):
     """Accept ordinary AI skirmishes without importing other lobby modes."""
     from randomizer.skirmish import GAME
@@ -46,8 +58,6 @@ def supports_progression_skirmish(root, definition, *, rows):
         metadata = {**catalogue[parent], **metadata}
     basic = {key.casefold(): value.split(';', 1)[0].strip()
              for key, value in rows.get('Basic', {}).items()}
-    if basic.get('multiplayeronly', 'yes').casefold() in ('no', 'false', '0'):
-        return False
     if any(values.get('humanplayersonly', '').casefold() in ('yes', 'true', '1')
            for values in (basic, metadata)):
         return False
