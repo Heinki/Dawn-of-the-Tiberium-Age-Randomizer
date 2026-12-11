@@ -17,7 +17,26 @@ from Options import (
     Visibility,
 )
 
-from .data import MISSION_DATA
+from .data import ITEM_DATA, MISSION_DATA
+
+try:
+    from ._vendor.randomizer.rewards.catalogue import BUFF_TYPES, REWARD_POOL
+    from ._vendor.randomizer.rewards.enemy_scaling import (
+        ENEMY_STACK_MODEL_VERSION,
+        MAX_ENEMY_BUFF_CAP,
+        SUPPORTED_AI_REWARD_IDS,
+    )
+    from ._vendor.randomizer.rewards.rules import unlocked_reward_tech_ids
+except ModuleNotFoundError as error:
+    if error.name != f"{__package__}._vendor":
+        raise
+    from randomizer.rewards.catalogue import BUFF_TYPES, REWARD_POOL
+    from randomizer.rewards.enemy_scaling import (
+        ENEMY_STACK_MODEL_VERSION,
+        MAX_ENEMY_BUFF_CAP,
+        SUPPORTED_AI_REWARD_IDS,
+    )
+    from randomizer.rewards.rules import unlocked_reward_tech_ids
 
 
 CAMPAIGNS = (
@@ -27,6 +46,7 @@ CAMPAIGNS = (
     "Severe Desert Anomalies", "Jungle Corruption", "American Gambit",
     "Custom Missions",
 )
+COOP_FACTIONS = ("All Campaigns", "GDI", "Nod", "Allies", "Soviet")
 PROGRESSION_MODES = ("Classic", "Mission List", "Grid Mode", "Shop Mode")
 REWARD_MODES = ("Standard", "Chaos", "Randomizer Arsenal")
 DIFFICULTIES = (
@@ -75,6 +95,18 @@ class CoopPlayerCount(Range):
     range_start = 2
     range_end = 4
     default = 2
+
+
+class CoopFaction(Choice):
+    """Faction pool for native co-op missions."""
+
+    display_name = "Co-op Mission Faction"
+    option_all_factions = 0
+    option_gdi = 1
+    option_nod = 2
+    option_allies = 3
+    option_soviet = 4
+    default = 0
 
 
 class Campaign(Choice):
@@ -274,34 +306,77 @@ class ExcludedMissions(OptionSet):
     default = frozenset()
 
 
-class ExcludedUnits(OptionSet):
+class CatalogueExclusions(OptionSet):
+    def verify_keys(self) -> None:
+        # Offer catalogue picks while retaining older YAMLs with custom IDs.
+        pass
+
+
+class ExcludedUnits(CatalogueExclusions):
     """Unit and building IDs to exclude from access and unit-specific rewards."""
 
     display_name = "Excluded Units and Buildings"
+    valid_keys = frozenset(unlocked_reward_tech_ids(REWARD_POOL))
 
 
-class ExcludedPowers(OptionSet):
+class ExcludedPowers(CatalogueExclusions):
     """Superweapon and aid-power IDs to exclude from power rewards and buffs."""
 
     display_name = "Excluded Powers"
+    valid_keys = frozenset(
+        reward["superweapon"] for reward in REWARD_POOL
+        if reward.get("kind") == "superweapon" and reward.get("superweapon")
+    )
 
 
-class ExcludedUnitBuffs(OptionSet):
+class ExcludedUnitBuffs(CatalogueExclusions):
     """Per-unit buff exclusions as UnitID:buff_type entries, such as E1:damage."""
 
     display_name = "Excluded Unit Buffs"
+    valid_keys = frozenset(
+        f'{reward["unit"]}:{reward["buff_type"]}' for reward in REWARD_POOL
+        if reward.get("kind") == "buff" and reward.get("unit") and reward.get("buff_type")
+    )
 
 
-class ExcludedPowerBuffs(OptionSet):
+class ExcludedPowerBuffs(CatalogueExclusions):
     """Per-power buff exclusions as PowerID:buff_type entries, such as IonCannonSpecial:recharge."""
 
     display_name = "Excluded Power Buffs"
+    valid_keys = frozenset(
+        f'{reward["superweapon"]}:{reward["power_buff_type"]}' for reward in REWARD_POOL
+        if reward.get("superweapon") and reward.get("power_buff_type")
+    )
 
 
 class RandomizeUnitAccess(DefaultOnToggle):
     """Lock unearned combat technology and add unit access rewards."""
 
     display_name = "Randomize Unit Access"
+
+
+class LimitUnitAndPowerAccess(Toggle):
+    """Cap unique unit/building and power identities placed in the run."""
+
+    display_name = "Limit Unit and Power Access"
+
+
+class UnitAccessLimit(Range):
+    """Maximum unique unit and building access identities when limits are enabled."""
+
+    display_name = "Unit Access Limit"
+    range_start = 1
+    range_end = 999
+    default = 1
+
+
+class PowerAccessLimit(Range):
+    """Maximum unique superweapon and aid-power identities when limits are enabled."""
+
+    display_name = "Power Access Limit"
+    range_start = 0
+    range_end = 999
+    default = 1
 
 
 class StartWithTierOneUnits(Toggle):
@@ -333,6 +408,17 @@ class StartingRewardTypes(OptionSet):
         "access", "superweapon", "secondary_superweapon", "aid_power",
     })
     default = frozenset()
+
+
+class StartingUnlockRewards(OptionSet):
+    """Choose exact unit, building or power unlocks granted before the first mission."""
+
+    display_name = "Starting Unlocks"
+    valid_keys = frozenset(
+        name for name, item in ITEM_DATA.items()
+        if item["category"] in {"unit_unlocks", "special_unlocks", "power_unlocks"}
+        and not item["repeatable"]
+    )
 
 
 class IncludeDefensiveBuildings(DefaultOnToggle):
@@ -416,7 +502,7 @@ class EnabledBuffTypes(OptionSet):
         "range", "sight", "ammo", "passenger_capacity", "open_topped",
         "build_limit", "cloak", "sensors", "self_healing",
         "self_healing_cap", "self_healing_rate", "area", "veteran",
-    })
+    }) | frozenset(buff["id"] for buff in BUFF_TYPES)
     default = frozenset({
         "production", "cost", "speed", "armor", "health", "damage", "reload",
         "range", "sight", "ammo", "passenger_capacity", "build_limit", "cloak",
@@ -458,7 +544,7 @@ class UnitBuffWeights(OptionCounter):
     valid_keys = frozenset({
         "speed", "health", "damage", "range", "reload", "armor", "cost",
         "production", "self_healing", "self_healing_cap",
-        "self_healing_rate", "area", "sight", "ammo",
+        "self_healing_rate", "area", "amphibious", "sight", "ammo", "rapid_rearm",
         "passenger_capacity", "open_topped", "cloak", "sensors", "veteran",
         "build_limit", "building_limit", "other",
     })
@@ -543,6 +629,23 @@ class EnemyRewardsPerMission(Range):
     default = 0
 
 
+class AllowedEnemyBuffs(OptionSet):
+    """Enemy buff effects eligible for this run. Clear the list to disable every effect."""
+
+    display_name = "Enabled Enemy Buffs"
+    valid_keys = SUPPORTED_AI_REWARD_IDS
+    default = valid_keys
+
+
+class EnemyBuffCaps(OptionCounter):
+    """Per-effect stack limits. Omitted effects use their defaults. Set a limit to zero to disable it."""
+
+    display_name = "Enemy Buff Stack Limits"
+    valid_keys = SUPPORTED_AI_REWARD_IDS
+    min = 0
+    max = MAX_ENEMY_BUFF_CAP
+
+
 @dataclass
 class DTAOptions(PerGameCommonOptions):
     launcher_settings: LauncherSettings
@@ -550,6 +653,7 @@ class DTAOptions(PerGameCommonOptions):
     run_manifest: RunManifest
     coop_mode: CoopMode
     coop_player_count: CoopPlayerCount
+    coop_faction: CoopFaction
     campaign: Campaign
     mission_goal: MissionGoal
     progression_mode: ProgressionMode
@@ -575,10 +679,14 @@ class DTAOptions(PerGameCommonOptions):
     excluded_unit_buffs: ExcludedUnitBuffs
     excluded_power_buffs: ExcludedPowerBuffs
     randomize_unit_access: RandomizeUnitAccess
+    limit_unit_and_power_access: LimitUnitAndPowerAccess
+    unit_access_limit: UnitAccessLimit
+    power_access_limit: PowerAccessLimit
     start_with_tier_one_units: StartWithTierOneUnits
     start_with_tier_one_defenses: StartWithTierOneDefenses
     starting_reward_count: StartingRewardCount
     starting_reward_types: StartingRewardTypes
+    starting_unlock_rewards: StartingUnlockRewards
     include_defensive_buildings: IncludeDefensiveBuildings
     include_special_buildings: IncludeSpecialBuildings
     include_special_rewards: IncludeSpecialRewards
@@ -602,11 +710,14 @@ class DTAOptions(PerGameCommonOptions):
     enemy_reward_pool: EnemyRewardPool
     enemy_rewards_per_objective: EnemyRewardsPerObjective
     enemy_rewards_per_mission: EnemyRewardsPerMission
+    allowed_enemy_buffs: AllowedEnemyBuffs
+    enemy_buff_caps: EnemyBuffCaps
 
 
 DTA_OPTION_GROUPS = [
     OptionGroup("Randomizer Run", [
-        CoopMode, CoopPlayerCount, Campaign, MissionGoal, ProgressionMode, RequiredVictoryMissions, MissionUnlockMode,
+        CoopMode, CoopPlayerCount, CoopFaction, Campaign, MissionGoal,
+        ProgressionMode, RequiredVictoryMissions, MissionUnlockMode,
         MinimumCompletedMissionsBeforeFinalUnlock, GridTwoStartPositions,
         UnlockAllGridRewards, Difficulty, GameSpeed, PlayerColor, Rainbowizer,
     ]),
@@ -619,8 +730,10 @@ DTA_OPTION_GROUPS = [
     ]),
     OptionGroup("Reward Pool", [
         RewardsPerObjective, UseActRewardMultipliers, RewardMode,
-        RandomizeUnitAccess, StartWithTierOneUnits, StartWithTierOneDefenses,
-        StartingRewardCount, StartingRewardTypes, IncludeDefensiveBuildings,
+        RandomizeUnitAccess, LimitUnitAndPowerAccess, UnitAccessLimit,
+        PowerAccessLimit, StartWithTierOneUnits, StartWithTierOneDefenses,
+        StartingRewardCount, StartingRewardTypes, StartingUnlockRewards,
+        IncludeDefensiveBuildings,
         IncludeSpecialBuildings, IncludeSpecialRewards, UnlimitedHeroUnits,
         ShareChaosRoleBuffs, BuffAlliedHelpers, FailureAssistance,
         IncludeBuffRewards, IncludeSuperweaponRewards,
@@ -636,6 +749,7 @@ DTA_OPTION_GROUPS = [
     ], start_collapsed=True),
     OptionGroup("Enemy Rewards", [
         EnemyRewardPool, EnemyRewardsPerObjective, EnemyRewardsPerMission,
+        AllowedEnemyBuffs, EnemyBuffCaps,
     ], start_collapsed=True),
 ]
 
@@ -687,10 +801,16 @@ def launcher_settings_from_options(options):
             options.excluded_power_buffs.value
         ),
         "randomize_unit_access": bool(options.randomize_unit_access.value),
+        "access_limits": {
+            "enabled": bool(options.limit_unit_and_power_access.value),
+            "units": options.unit_access_limit.value,
+            "powers": options.power_access_limit.value,
+        },
         "start_with_tier_one_units": bool(options.start_with_tier_one_units.value),
         "start_with_tier_one_defenses": bool(options.start_with_tier_one_defenses.value),
         "starting_reward_count": options.starting_reward_count.value,
         "starting_reward_types": sorted(options.starting_reward_types.value),
+        "starting_unlock_rewards": sorted(options.starting_unlock_rewards.value),
         "include_defensive_buildings": bool(options.include_defensive_buildings.value),
         "include_special_buildings": bool(options.include_special_buildings.value),
         "include_special_rewards": bool(options.include_special_rewards.value),
@@ -713,6 +833,9 @@ def launcher_settings_from_options(options):
             "power_buffs": dict(options.power_buff_weights.value),
         },
         "enemy_scaling": {
+            "stack_model_version": ENEMY_STACK_MODEL_VERSION,
+            "allowed_buff_ids": sorted(options.allowed_enemy_buffs.value),
+            "caps": dict(options.enemy_buff_caps.value),
             "reward_enabled": bool(options.enemy_reward_pool.value),
             "rewards_per_completed_objective": options.enemy_rewards_per_objective.value,
             "rewards_per_completed_mission": options.enemy_rewards_per_mission.value,
@@ -721,7 +844,10 @@ def launcher_settings_from_options(options):
     return {
         "coop_mode": bool(options.coop_mode.value),
         "coop_player_count": options.coop_player_count.value,
-        "campaign_filter": CAMPAIGNS[options.campaign.value],
+        "campaign_filter": (
+            COOP_FACTIONS[options.coop_faction.value] if options.coop_mode.value
+            else CAMPAIGNS[options.campaign.value]
+        ),
         "mission_goal": options.mission_goal.value,
         "progression_mode": PROGRESSION_MODES[options.progression_mode.value],
         "required_victory_missions": options.required_victory_missions.value or "All",
