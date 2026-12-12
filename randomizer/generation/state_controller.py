@@ -17,7 +17,6 @@ from randomizer.rewards.arsenal import (
 from randomizer.rewards.catalogue import (
     BUFF_TYPES,
     POWER_BUFF_TYPES,
-    linked_buff_variant_ids,
 )
 from randomizer.rewards.enemy_scaling import normalize_enemy_scaling_settings
 from randomizer.rewards.access_limits import normalize_access_limits
@@ -260,11 +259,9 @@ class GenerationSettings:
         }
         if self.active_reward_mode() == 'Chaos':
             rng = random.Random(f'{seed}:starting-tier-one')
-            return [
-                unit_id
-                for unit_id in random_chaos_tier_one_unit_ids(rng)
-                if not linked_buff_variant_ids(unit_id).intersection(excluded_ids)
-            ]
+            return list(random_chaos_tier_one_unit_ids(
+                rng, excluded_unit_ids=excluded_ids,
+            ))
 
         generation_context = self.__dict__.get('_seed_generation_context') or {}
         selected = generation_context.get('campaign_filter')
@@ -353,11 +350,9 @@ class GenerationSettings:
             if seed is None:
                 seed = self.seed_var.get() if hasattr(self, 'seed_var') else ''
             rng = random.Random(f'{seed}:starting-tier-one-defenses')
-            return [
-                unit_id
-                for unit_id in random_chaos_tier_one_defense_ids(rng)
-                if unit_id not in excluded_ids
-            ]
+            return list(random_chaos_tier_one_defense_ids(
+                rng, excluded_unit_ids=excluded_ids,
+            ))
         families = self.active_standard_starter_families()
         marker = tier_one_defense_ids(families)
         eligible_ids = expanded_tier_one_defense_ids(
@@ -390,10 +385,10 @@ class GenerationSettings:
         }
         return expanded_tier_one_defense_ids(
             self.active_starting_tier_one_defense_ids(),
-            include_foehn=(
-                self.active_reward_mode() == 'Chaos'
+            families=(
+                None if self.active_reward_mode() == 'Chaos'
+                else self.active_standard_starter_families()
             ),
-            families=self.active_standard_starter_families(),
         ) - excluded_ids
 
     def active_starting_tier_one_access_ids(self):

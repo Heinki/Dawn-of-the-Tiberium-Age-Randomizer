@@ -1,5 +1,7 @@
 """Tier-one starter selection and mission-local access rules."""
 
+from randomizer.rewards.catalogue import linked_buff_variant_ids
+
 from .access import (
     CHAOS_PRIMARY_PRODUCTION,
     CHAOS_PRODUCTION_ALTERNATIVES,
@@ -118,8 +120,53 @@ def _random_tier_one_variant(rng, role, family):
         return variants[0][0]
     return rng.choice(variants)[0]
 
-def random_chaos_tier_one_unit_ids(rng):
-    """Assign every faction once across ground, air, and naval roles."""
+def _chaos_starter_candidates(role):
+    if role in TIER_ONE_DEFENSE_ROLE_UNITS:
+        yield from TIER_ONE_DEFENSE_ROLE_UNITS[role].values()
+    else:
+        for family in TIER_ONE_ROLE_UNITS[role]:
+            for unit_id, _category in _tier_one_variant_entries(role, family):
+                yield unit_id
+
+
+def _fill_chaos_starters(rng, roles, rolled, excluded_unit_ids):
+    """Keep the original rolls and refill blocked roles from their allowed pool."""
+    excluded = {str(value).upper() for value in excluded_unit_ids if value}
+
+    def allowed(unit_id):
+        return linked_buff_variant_ids(unit_id).isdisjoint(excluded)
+
+    if all(allowed(unit_id) for unit_id in rolled):
+        return tuple(dict.fromkeys(rolled))
+
+    choices = {
+        role: tuple(dict.fromkeys(
+            unit_id for unit_id in _chaos_starter_candidates(role)
+            if allowed(unit_id)
+        ))
+        for role in roles
+    }
+    preferred = dict(zip(roles, rolled))
+
+    def priority(role):
+        # Reserve sole choices first. A dual-role starter can then cover the
+        # narrower role while the other takes a distinct allowed alternative.
+        if len(choices[role]) == 1:
+            return 0
+        return 1 if preferred[role] in choices[role] else 2
+
+    selected = {}
+    for role in sorted(roles, key=priority):
+        available = [item for item in choices[role] if item not in selected.values()]
+        if preferred[role] in available:
+            selected[role] = preferred[role]
+        elif available:
+            selected[role] = rng.choice(available)
+    return tuple(selected[role] for role in roles if role in selected)
+
+
+def random_chaos_tier_one_unit_ids(rng, excluded_unit_ids=()):
+    """Roll the original faction mix before resolving exclusions."""
     families = list(STANDARD_TIER_ONE_FAMILIES)
     rng.shuffle(families)
     units = [
@@ -134,16 +181,22 @@ def random_chaos_tier_one_unit_ids(rng):
         _random_tier_one_variant(rng, role, family)
         for role, family in zip(TIER_ONE_NAVAL_ROLES, naval_families)
     )
-    return tuple(dict.fromkeys(units))
+    roles = (*TIER_ONE_GROUND_ROLES, 'basic_aircraft', *TIER_ONE_NAVAL_ROLES)
+    return _fill_chaos_starters(rng, roles, units, excluded_unit_ids)
 
-def random_chaos_tier_one_defense_ids(rng):
-    """Select one ground and one anti-air defense from distinct factions."""
+
+def random_chaos_tier_one_defense_ids(rng, excluded_unit_ids=()):
+    """Prefer distinct factions, allowing the same faction to fill both roles."""
     families = list(STANDARD_TIER_ONE_FAMILIES)
     rng.shuffle(families)
-    return tuple(
+    defenses = [
         TIER_ONE_DEFENSE_ROLE_UNITS[role][family]
         for role, family in zip(TIER_ONE_DEFENSE_ROLES, families)
+    ]
+    return _fill_chaos_starters(
+        rng, TIER_ONE_DEFENSE_ROLES, defenses, excluded_unit_ids,
     )
+
 
 def _selected_tier_one_roles(selected_ids):
     roles = {
