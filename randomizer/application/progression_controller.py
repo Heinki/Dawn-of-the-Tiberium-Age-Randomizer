@@ -41,8 +41,11 @@ class ProgressionController(GridAccessController):
     def mission_search_codes(self):
         if not self.mission_search_var.get().strip():
             return set()
+        nodes = self.state.get('grid', {}).get('nodes', {})
+        hide_locked = self.grid_mission_names_hidden()
         return {
             mission['code'] for mission in self.missions
+            if not (hide_locked and nodes.get(mission['code'], {}).get('state') == GRID_LOCKED)
             if self.mission_matches_search(mission)
         }
 
@@ -179,14 +182,11 @@ class ProgressionController(GridAccessController):
                     widget.mission_tooltip.text = ''
                 widgets['tile'].configure(
                     background=background,
-                    highlightthickness=6 if code in search_codes else 3,
-                    highlightbackground=(
-                        '#00eaff'
-                        if code in search_codes
-                        else self.ui_palette()['canvas']
-                    ),
+                    highlightthickness=3,
+                    highlightbackground=self.ui_palette()['canvas'],
                 )
                 widgets['selection'].configure(background=background)
+                widgets['selection'].grid_configure(padx=0, pady=0)
                 widgets['banner'].grid_remove()
                 widgets['body'].grid_configure(pady=4)
                 widgets['body'].configure(
@@ -255,6 +255,10 @@ class ProgressionController(GridAccessController):
             )
             widgets['selection'].configure(
                 background='#86cdf7' if code == selected_code else background,
+            )
+            widgets['selection'].grid_configure(
+                padx=3 if is_goal else 0,
+                pady=3 if is_goal else 0,
             )
             if state == GRID_UNLOCKED and not started:
                 widgets['banner'].grid_remove()
