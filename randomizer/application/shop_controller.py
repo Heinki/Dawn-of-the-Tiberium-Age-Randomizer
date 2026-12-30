@@ -1162,7 +1162,8 @@ class ShopController(ShopPolishController):
         # widgets now. Hidden panels consume the latest state when opened.
         self._shop_dirty_panels.update({'catalogue', 'loadout', 'permanent', 'history'})
         self.refresh_visible_shop_panel()
-        self._refresh_shop_setup()
+        self._shop_setup_dirty = True
+        self.refresh_visible_shop_setup()
         if hasattr(self, 'header_summary_var'):
             self.update_header_summary()
         self._refresh_archipelago_shop_purchases()
@@ -1170,6 +1171,47 @@ class ShopController(ShopPolishController):
         if hasattr(self, 'shop_debug_mission_combo'):
             self.refresh_shop_debug_completion_choices()
         self.refresh_progress_view()
+        self._shop_workspace_signature = self.shop_workspace_signature()
+
+    def shop_workspace_signature(self):
+        """Detect external changes without reloading the same run on every visit."""
+        paths = self.shop_repository.paths
+        stamps = []
+        for path in (paths.profile, paths.run, paths.transaction):
+            try:
+                stat = path.stat()
+            except FileNotFoundError:
+                stamps.append(None)
+            except OSError:
+                # A failed stat cannot establish that the saved run is current.
+                return None
+            else:
+                stamps.append((stat.st_mtime_ns, stat.st_size))
+        return paths, stamps, self.archipelago_shop_context()
+
+    def refresh_shop_tab_if_changed(self):
+        if self.workspace_tabs.select() != str(self.shop_tab):
+            return
+        signature = self.shop_workspace_signature()
+        if signature is None or signature != self.__dict__.get('_shop_workspace_signature'):
+            self.refresh_shop_mode()
+        else:
+            self.refresh_visible_shop_panel()
+
+    def refresh_shop_artwork(self):
+        """Resolve placeholder icons without reloading the run or mission cards."""
+        if not self.__dict__.pop('_shop_artwork_pending', False):
+            return
+        self._shop_setup_dirty = True
+        self._shop_dirty_panels.update({'catalogue', 'loadout', 'permanent'})
+        self.refresh_visible_shop_setup()
+        self.refresh_visible_shop_panel()
+
+    def refresh_visible_shop_setup(self):
+        if (self.__dict__.get('_shop_setup_dirty', True)
+                and self.shop_mode_selected()
+                and self.workspace_tabs.select() == str(self.settings_tab)):
+            self._refresh_shop_setup()
 
     def refresh_visible_shop_panel(self, _event=None):
         if not hasattr(self, 'shop_panels'):
@@ -1314,6 +1356,7 @@ class ShopController(ShopPolishController):
         self._shop_cameo_retry_after_id = self.after(1000, retry)
 
     def _prepare_shop_unit_cameos(self, item_ids):
+        misses = self._cameo_loader.misses
         item_ids = tuple(str(item_id) for item_id in item_ids)
         unit_by_item = {
             item_id: self._shop_unit_id_for_item(item_id)
@@ -1403,6 +1446,8 @@ class ShopController(ShopPolishController):
             self._schedule_shop_cameo_retry()
         else:
             self._shop_cameo_retry_count = 0
+        if self._cameo_loader.misses != misses:
+            self._shop_artwork_pending = True
         return {
             item_id: (
                 self._shop_cameo_images.get(
@@ -2987,6 +3032,7 @@ class ShopController(ShopPolishController):
                 if modifiers_locked or unavailable else 'normal'
             )
         self._refresh_shop_modifier_difficulty()
+        self._shop_setup_dirty = False
 
     def _refresh_shop_modifier_difficulty(self, *_args):
         if not hasattr(self, 'shop_difficulty_var'):

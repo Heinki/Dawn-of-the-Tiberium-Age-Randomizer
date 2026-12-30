@@ -498,7 +498,7 @@ class ShopPolishController(ShopArchipelagoController):
         self._unlocks_view_dirty = True
         self._enemy_buffs_view_dirty = True
         if self.unlocks_view_visible():
-            self.refresh_unlocks_view()
+            self.refresh_visible_unlock_page()
         if self.enemy_buffs_view_visible():
             self.refresh_enemy_buffs_view()
 

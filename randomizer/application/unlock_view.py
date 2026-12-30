@@ -42,9 +42,19 @@ class UnlockViewController:
             self.current_unlock_unit_ids(),
         )
 
+    def refresh_visible_unlock_page(self):
+        """Keep Summary text and its artwork lazy while a faction is selected."""
+        if not self.unlocks_view_visible():
+            return
+        selected = self.unlocks_notebook.select()
+        if selected == str(self.unlocks_summary_page):
+            self.refresh_unlocks_view()
+        else:
+            self.refresh_unlock_dashboard()
+
     def on_unlock_dashboard_tab_changed(self, _event=None):
         if self.unlocks_view_visible():
-            self.queue_view_refresh(self.refresh_unlock_dashboard)
+            self.queue_view_refresh(self.refresh_visible_unlock_page)
 
     def on_unlock_dashboard_search_changed(self, *_args):
         self.unlock_dashboard_signature = None
@@ -80,46 +90,30 @@ class UnlockViewController:
     def refresh_unlock_dashboard(self):
         if not hasattr(self, 'unlock_icon_frames'):
             return
-        entries = self.unlock_dashboard_entries()
         selected_tab = self.unlocks_notebook.select()
         selected_faction = (
             self.unlocks_notebook.tab(selected_tab, 'text')
             if selected_tab else ''
         )
+        if selected_faction not in self.unlock_icon_frames:
+            return
+        # Each notebook page owns its widgets. Progress and mission changes
+        # invalidate the whole set, but plain navigation can reuse every page.
+        if self.__dict__.get('unlock_dashboard_signature') is None:
+            self.unlock_dashboard_signature = {}
+        signatures = self.unlock_dashboard_signature
+        signature = (
+            self.dark_mode_var.get(),
+            self.unlock_dashboard_search_var.get().strip().casefold(),
+        )
+        if signatures.get(selected_faction) == signature:
+            return
+        entries = self.unlock_dashboard_entries()
         selected_entries = [
             entry for entry in entries
             if entry['faction'] == selected_faction
             and self.unlock_dashboard_search_matches(entry)
         ]
-        search_query = self.unlock_dashboard_search_var.get().strip().casefold()
-        signature = (
-            bool(self.dark_mode_var.get()),
-            selected_faction,
-            search_query,
-            tuple(
-                (
-                    entry['key'], entry['status'], entry['condition'], entry['privacy'],
-                    entry.get('arsenal_mission_label', ''),
-                    tuple(
-                        (source, reward.get('name'), reward.get('power_buff_type'))
-                        for source, reward in entry['sources']['earned']
-                    ),
-                    tuple(
-                        (source, reward.get('name'), reward.get('power_buff_type'))
-                        for source, reward in entry['sources']['available']
-                    ),
-                    tuple(
-                        (source, reward.get('name'), reward.get('power_buff_type'))
-                        for source, reward in entry['sources']['available_unlocks']
-                    ),
-                    tuple(entry['sources']['available_codes']),
-                )
-                for entry in entries
-            ),
-        )
-        if signature == getattr(self, 'unlock_dashboard_signature', None):
-            return
-        self.unlock_dashboard_signature = signature
         hovered_key = getattr(self, 'unlock_hover_card_key', None)
         hovered_entry = next(
             (entry for entry in entries if entry['key'] == hovered_key),
@@ -184,11 +178,12 @@ class UnlockViewController:
                         if fill else ''
                     ),
                 )
+            signatures[selected_faction] = signature
             return
 
-        if selected_faction not in self.unlock_icon_frames:
-            return
-        structure_signatures[selected_faction] = structure_signature
+        # Do not publish a reusable layout until its icons have resolved.
+        misses = self._cameo_loader.misses
+        structure_signatures.pop(selected_faction, None)
         self.unlock_dashboard_structure_signatures = structure_signatures
 
         entries = selected_entries
@@ -363,6 +358,9 @@ class UnlockViewController:
             content.update_idletasks()
             canvas.configure(background=field, scrollregion=canvas.bbox('all'))
 
+        if misses == self._cameo_loader.misses:
+            structure_signatures[selected_faction] = structure_signature
+            signatures[selected_faction] = signature
         if entries and len(photos) < len(entries) and cameo_extraction_pending():
             self.schedule_cameo_refresh_retry()
         else:
@@ -374,10 +372,11 @@ class UnlockViewController:
         if not self.state:
             self.progress_label.config(text='No randomizer seed generated. Vanilla mission launching is still available.')
             self.set_rewards_text('')
+            self.unlock_dashboard_signature = None
             self._unlocks_view_dirty = True
             self._enemy_buffs_view_dirty = True
             if self.unlocks_view_visible():
-                self.refresh_unlocks_view()
+                self.refresh_visible_unlock_page()
             return
 
         completed = len(self.state.get('completed_missions', []))
@@ -641,10 +640,11 @@ class UnlockViewController:
             ),
             tag_colors=detail_tag_colors,
         )
+        self.unlock_dashboard_signature = None
         self._unlocks_view_dirty = True
         self._enemy_buffs_view_dirty = True
         if self.unlocks_view_visible():
-            self.refresh_unlocks_view()
+            self.refresh_visible_unlock_page()
         if self.enemy_buffs_view_visible():
             self.refresh_enemy_buffs_view()
 
@@ -876,4 +876,3 @@ class UnlockViewController:
                 )
         self.unlocks_text.configure(state='disabled')
         self.refresh_unlock_search()
-        self.refresh_unlock_dashboard()

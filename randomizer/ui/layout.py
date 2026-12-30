@@ -890,6 +890,7 @@ def _build_info_tabs(self, info_tabs):
         self.unlock_icon_frames[faction] = content
 
     summary_page = ttk.Frame(unlocks_notebook)
+    self.unlocks_summary_page = summary_page
     summary_page.columnconfigure(0, weight=1)
     summary_page.rowconfigure(1, weight=1)
     unlocks_notebook.add(summary_page, text='Summary')
