@@ -1812,6 +1812,8 @@ class CoopController:
                 enemy = report.get('enemy', {})
                 receipt = {'mission_modifier_id': modifier.id if modifier else '',
                            'enemy_reward_ids': list(enemy.get('reward_ids', ()))}
+                if modifier and modifier.extra_challenge:
+                    receipt['black_market_challenge_id'] = modifier.extra_challenge.id
                 receipts = dict(run.coop_challenge_receipts)
                 key = receipt_key(run, mission['code'])
                 if key in receipts and receipts[key] != receipt:

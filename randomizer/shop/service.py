@@ -336,6 +336,7 @@ class ShopProgressionService:
             current_stacks=stacks,
             shop_discount_level=profile.upgrade_level('shop_discount'),
             modifiers=run.modifiers,
+            run=run,
             specialization_level=profile.upgrade_level(
                 'discount_specialization'
             ),
@@ -591,7 +592,7 @@ class ShopProgressionService:
             if mission is not None else 0
         )
         transition = apply_mission_victory(
-            profile, run, mission_code, next_offers=next_offers,
+            profile, run, mission_code, next_offers=next_offers, mission=mission,
             enemy_buff_count=enemy_buff_count,
         )
         if transition.changed:

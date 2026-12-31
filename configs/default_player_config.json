@@ -136,7 +136,11 @@
           "self_healing_cap",
           "self_healing_rate",
           "area",
-          "amphibious"
+          "amphibious",
+          "tiberium_adaptation",
+          "hazmat_equipment",
+          "veinproof_armor",
+          "burst_fire"
         ],
         "enabled_power_buff_types": [
           "recharge",
@@ -174,6 +178,10 @@
             "sight": 100,
             "ammo": 100,
             "rapid_rearm": 100,
+            "tiberium_adaptation": 100,
+            "hazmat_equipment": 100,
+            "veinproof_armor": 100,
+            "burst_fire": 100,
             "passenger_capacity": 100,
             "open_topped": 100,
             "cloak": 100,

@@ -116,7 +116,7 @@ def sync_personal_run(profile, local, host, missions):
                 raise ValueError('Host Shop result lacks next-stage mission offers.')
             next_offers = (MissionOffer(next_code, classify_mission(missions[next_code])),)
         result = apply_mission_victory(profile, local, code,
-                                      next_offers=() if final else next_offers,
+                                      next_offers=() if final else next_offers, mission=missions[code],
                                       enemy_buff_count=applied_enemy_buff_count(local, code))
         profile, local = result.profile, result.run
         local = continue_endless(local)

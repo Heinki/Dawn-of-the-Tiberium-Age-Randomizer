@@ -11,7 +11,7 @@ LEGACY_CONFIG_PATH = LEGACY_CONFIG_DIR / CONFIG_PATH.name
 DEFAULT_CONFIG = static_config_section(
     'default_player_config.json', 'defaults', dict
 )
-UNIT_BUFF_CATALOGUE_VERSION = 9
+UNIT_BUFF_CATALOGUE_VERSION = 11
 UNIT_BUFF_TYPES_INTRODUCED = {
     1: ('passenger_capacity', 'open_topped'),
     2: ('health', 'range', 'sight', 'ammo', 'passenger_capacity', 'cloak', 'sensors'),
@@ -21,6 +21,11 @@ UNIT_BUFF_TYPES_INTRODUCED = {
     7: ('amphibious',),
     8: ('self_healing_cap', 'self_healing_rate'),
     9: ('rapid_rearm',),
+    10: (
+        'tiberium_adaptation', 'hazmat_equipment', 'veinproof_armor',
+        'burst_fire',
+    ),
+    11: (),
 }
 POWER_BUFF_CATALOGUE_VERSION = 6
 POWER_BUFF_TYPES_INTRODUCED = {
@@ -149,7 +154,9 @@ def migrate_loaded_config(loaded):
     except (TypeError, ValueError):
         version = 0
     enabled = generation.get('enabled_buff_types')
-    retired_buff_types = {'opportunity_fire'}
+    retired_buff_types = {
+        'opportunity_fire', 'reinforced_infantry', 'improved_target_tracking',
+    }
     if isinstance(enabled, list) and retired_buff_types.intersection(enabled):
         enabled[:] = [kind for kind in enabled if kind not in retired_buff_types]
         changed = True

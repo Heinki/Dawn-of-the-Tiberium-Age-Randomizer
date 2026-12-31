@@ -1067,6 +1067,7 @@ def build_player_clone_sections(
             'self_healing_rate', 'cloak', 'sensors', 'production', 'cost',
             'speed', 'amphibious',
             'rapid_rearm',
+            'tiberium_adaptation', 'hazmat_equipment', 'veinproof_armor',
         ):
             if buff_type in direct_types and apply_unit_buff_value(
                 clone_values, effective_target, buff_type, counts[buff_type]
@@ -1111,7 +1112,7 @@ def build_player_clone_sections(
                 )
                 continue
             applied_weapon = False
-            for buff_type in ('damage', 'range', 'reload'):
+            for buff_type in ('damage', 'range', 'reload', 'burst_fire'):
                 if buff_type in weapon_buff_types:
                     applied_type = apply_weapon_buff_value(
                         weapon_values,

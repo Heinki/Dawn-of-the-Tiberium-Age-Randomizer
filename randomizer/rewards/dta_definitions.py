@@ -157,6 +157,30 @@ BUFF_TYPES = [
         'setting_label': 'Amphibious movement',
         'description': '{plural} can cross land and water.',
     },
+    {
+        'id': 'tiberium_adaptation',
+        'name': 'Tiberium Adaptation',
+        'setting_label': 'Tiberium healing',
+        'description': '{plural} slowly heal while standing in Tiberium.',
+    },
+    {
+        'id': 'hazmat_equipment',
+        'name': 'Hazmat Equipment',
+        'setting_label': 'Tiberium immunity',
+        'description': 'Infantry take no Tiberium or Tiberium gas damage.',
+    },
+    {
+        'id': 'veinproof_armor',
+        'name': 'Veinproof Armor',
+        'setting_label': 'Vein immunity',
+        'description': '{plural} are immune to vein creature attacks.',
+    },
+    {
+        'id': 'burst_fire',
+        'name': 'Burst Fire',
+        'setting_label': 'Weapon burst',
+        'description': '{plural} fire one additional shot per burst stack.',
+    },
 ]
 
 _GLOBAL_BUFF_TYPE_IDS = {
@@ -262,6 +286,12 @@ _DEFENSE_RECORDS = tuple(
 
 def _allowed_buff_types(record):
     allowed = ['production']
+    mobile_unit = record.get('category') in {
+        'infantry', 'vehicles', 'aircraft',
+    }
+    ground_unit = record.get('category') == 'infantry' or (
+        record.get('category') == 'vehicles' and not record.get('naval')
+    )
     cost = int(round(float(record.get('cost', 0))))
     speed = int(round(float(record.get('speed', 0))))
     strength = int(round(float(record.get('strength', 0))))
@@ -355,6 +385,22 @@ def _allowed_buff_types(record):
             allowed.append('self_healing_rate')
     if supports_amphibious_drive(record):
         allowed.append('amphibious')
+    if ground_unit and strength > 0 and not record.get('tiberium_heal'):
+        allowed.append('tiberium_adaptation')
+    if (
+        record.get('category') == 'infantry'
+        and not record.get('tiberium_proof')
+    ):
+        allowed.append('hazmat_equipment')
+    if (
+        ground_unit
+        and not record.get('immune_to_veins')
+    ):
+        allowed.append('veinproof_armor')
+    if mobile_unit and any(
+        2 <= weapon.get('burst', 1) <= 4 for weapon in weapons
+    ):
+        allowed.append('burst_fire')
     return allowed
 
 
@@ -364,6 +410,7 @@ for _record in _MOBILE_RECORDS:
         'label': _record['label'],
         'plural': _record['label'],
         'category': _record['category'],
+        'naval': _record['naval'],
         'factions': list(_record['playable_owners']),
         'cost': _record['cost'],
         'speed': _record['speed'],
@@ -376,6 +423,9 @@ for _record in _MOBILE_RECORDS:
         'passengers': _record['passengers'],
         'trainable': _record['trainable'],
         'self_healing': _record['self_healing'],
+        'tiberium_heal': _record['tiberium_heal'],
+        'tiberium_proof': _record['tiberium_proof'],
+        'immune_to_veins': _record['immune_to_veins'],
         'veteran_abilities': _record['veteran_abilities'],
         'elite_abilities': _record['elite_abilities'],
         'self_healing_cap': _record['self_healing_cap'],
@@ -406,6 +456,7 @@ for _record in _DEFENSE_RECORDS:
         'label': _record['label'],
         'plural': _record['label'],
         'category': 'defenses',
+        'naval': False,
         'factions': list(_record['playable_owners']),
         'cost': _record['cost'],
         'speed': 0,
@@ -415,6 +466,9 @@ for _record in _DEFENSE_RECORDS:
         'passengers': 0,
         'trainable': _record['trainable'],
         'self_healing': _record['self_healing'],
+        'tiberium_heal': _record['tiberium_heal'],
+        'tiberium_proof': _record['tiberium_proof'],
+        'immune_to_veins': _record['immune_to_veins'],
         'veteran_abilities': _record['veteran_abilities'],
         'elite_abilities': _record['elite_abilities'],
         'self_healing_cap': _record['self_healing_cap'],
@@ -792,11 +846,15 @@ CLONE_REQUIRED_BUFF_TYPES = frozenset(
         'range', 'sight', 'ammo', 'passenger_capacity', 'cloak', 'sensors',
         'self_healing', 'self_healing_cap', 'self_healing_rate', 'area',
         'amphibious', 'rapid_rearm',
+        'tiberium_adaptation', 'hazmat_equipment', 'veinproof_armor',
+        'burst_fire',
         'build_limit',
     }
 )
 HOUSE_SCOPED_BUFF_TYPES = frozenset()
-WEAPON_STAT_BUFF_TYPES = frozenset({'damage', 'range', 'reload', 'area'})
+WEAPON_STAT_BUFF_TYPES = frozenset(
+    {'damage', 'range', 'reload', 'area', 'burst_fire'}
+)
 _UNIT_POLICY_CONFIG = {'ammo_display_labels': {}}
 
 _FACTION_CONFIG = load_static_config('factions.json')

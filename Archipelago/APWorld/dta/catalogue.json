@@ -17,6 +17,13 @@
       "id": 81066039
     },
     {
+      "name": "A-10 Warthog (A10) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066821
+    },
+    {
       "name": "A-10 Warthog (A10) Command Capacity I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -297,6 +304,13 @@
       "id": 81066790
     },
     {
+      "name": "Allied APC (RAAPC) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066824
+    },
+    {
       "name": "Allied APC (RAAPC) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -381,6 +395,20 @@
       "id": 81064488
     },
     {
+      "name": "Allied APC (RAAPC) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066825
+    },
+    {
+      "name": "Allied APC (RAAPC) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066826
+    },
+    {
       "name": "Allied APC (RAAPC) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -400,6 +428,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064490
+    },
+    {
+      "name": "Allied Artillery (RAARTY) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066827
     },
     {
       "name": "Allied Artillery (RAARTY) Drill I",
@@ -484,6 +519,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064499
+    },
+    {
+      "name": "Allied Artillery (RAARTY) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066828
+    },
+    {
+      "name": "Allied Artillery (RAARTY) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066829
     },
     {
       "name": "Allied Artillery (RAARTY) Weapon Tuning I",
@@ -892,6 +941,20 @@
       "id": 81064514
     },
     {
+      "name": "Allied Light Tank (1TNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066831
+    },
+    {
+      "name": "Allied Light Tank (1TNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066832
+    },
+    {
       "name": "Allied Light Tank (1TNK) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -997,6 +1060,20 @@
       "id": 81064519
     },
     {
+      "name": "Allied Medium Tank (2TNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066835
+    },
+    {
+      "name": "Allied Medium Tank (2TNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066836
+    },
+    {
       "name": "Allied Medium Tank (2TNK) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -1086,6 +1163,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064523
+    },
+    {
+      "name": "Allied Mobile Construction Vehicle (AMCV) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066838
+    },
+    {
+      "name": "Allied Mobile Construction Vehicle (AMCV) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066839
     },
     {
       "name": "Allied Repair Ship (ESCORTA) Armor Plating I",
@@ -1193,6 +1284,13 @@
       "id": 81065617
     },
     {
+      "name": "Anti-Aircraft Truck (MFLAK) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066840
+    },
+    {
       "name": "Anti-Aircraft Truck (MFLAK) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -1275,6 +1373,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065626
+    },
+    {
+      "name": "Anti-Aircraft Truck (MFLAK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066841
+    },
+    {
+      "name": "Anti-Aircraft Truck (MFLAK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066842
     },
     {
       "name": "Anti-Aircraft Truck (MFLAK) Weapon Tuning I",
@@ -1382,6 +1494,13 @@
       "id": 81066058
     },
     {
+      "name": "Apache (APACHE) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066844
+    },
+    {
       "name": "Apache (APACHE) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -1487,6 +1606,13 @@
       "id": 81064002
     },
     {
+      "name": "Attack Dog (DOG) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066847
+    },
+    {
       "name": "Attack Dog (DOG) Logistics I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -1548,6 +1674,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064565
+    },
+    {
+      "name": "Attack Dog (DOG) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066849
     },
     {
       "name": "Attack Dog (DOG) Weapon Tuning I",
@@ -1669,6 +1802,20 @@
       "id": 81065590
     },
     {
+      "name": "Battle Rig (BRIG) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066851
+    },
+    {
+      "name": "Battle Rig (BRIG) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066852
+    },
+    {
       "name": "Battle Rig (BRIG) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -1695,6 +1842,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064008
+    },
+    {
+      "name": "Bazooka (E3) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066855
     },
     {
       "name": "Bazooka (E3) Logistics I",
@@ -1767,6 +1921,13 @@
       "id": 81064570
     },
     {
+      "name": "Bazooka (E3) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066858
+    },
+    {
       "name": "Bazooka (E3) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -1793,6 +1954,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066066
+    },
+    {
+      "name": "Behemoth Tank (BEHEMOTH) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066860
     },
     {
       "name": "Behemoth Tank (BEHEMOTH) Command Capacity I",
@@ -1877,6 +2045,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064580
+    },
+    {
+      "name": "Behemoth Tank (BEHEMOTH) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066862
+    },
+    {
+      "name": "Behemoth Tank (BEHEMOTH) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066863
     },
     {
       "name": "Behemoth Tank (BEHEMOTH) Weapon Tuning I",
@@ -1982,6 +2164,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064591
+    },
+    {
+      "name": "Beluminator (BEHEPLSM) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066865
+    },
+    {
+      "name": "Beluminator (BEHEPLSM) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066866
     },
     {
       "name": "Beluminator (BEHEPLSM) Weapon Tuning I",
@@ -2180,6 +2376,13 @@
       "id": 81064597
     },
     {
+      "name": "Chem Warrior (E5) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066869
+    },
+    {
       "name": "Chem Warrior (E5) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -2199,6 +2402,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066075
+    },
+    {
+      "name": "Chemical Hovercraft (HVC) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066871
     },
     {
       "name": "Chemical Hovercraft (HVC) Drill I",
@@ -2283,6 +2493,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064607
+    },
+    {
+      "name": "Chemical Hovercraft (HVC) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066873
+    },
+    {
+      "name": "Chemical Hovercraft (HVC) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066874
     },
     {
       "name": "Chemical Hovercraft (HVC) Weapon Tuning I",
@@ -2383,6 +2607,13 @@
       "id": 81064028
     },
     {
+      "name": "Chrono Tank (CTNK) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066876
+    },
+    {
       "name": "Chrono Tank (CTNK) Command Capacity I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -2474,6 +2705,20 @@
       "id": 81064617
     },
     {
+      "name": "Chrono Tank (CTNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066879
+    },
+    {
+      "name": "Chrono Tank (CTNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066880
+    },
+    {
       "name": "Chrono Tank (CTNK) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -2507,6 +2752,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064036
+    },
+    {
+      "name": "Commando (RMBO) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066883
     },
     {
       "name": "Commando (RMBO) Logistics I",
@@ -2577,6 +2829,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064622
+    },
+    {
+      "name": "Commando (RMBO) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066885
     },
     {
       "name": "Commando (RMBO) Weapon Tuning I",
@@ -2689,6 +2948,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066081
+    },
+    {
+      "name": "Cruiser (CRUISER) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066889
     },
     {
       "name": "Cruiser (CRUISER) Drill I",
@@ -3083,6 +3349,20 @@
       "id": 81064637
     },
     {
+      "name": "Demolition Truck (DTRK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066898
+    },
+    {
+      "name": "Demolition Truck (DTRK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066899
+    },
+    {
       "name": "Disc Launcher (DISCARTY) Amphibious Drive I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -3174,6 +3454,20 @@
       "id": 81064654
     },
     {
+      "name": "Disc Launcher (DISCARTY) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066901
+    },
+    {
+      "name": "Disc Launcher (DISCARTY) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066902
+    },
+    {
       "name": "Disc Launcher (DISCARTY) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -3256,6 +3550,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064674
+    },
+    {
+      "name": "Drone Launcher (CARRTRUK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066904
+    },
+    {
+      "name": "Drone Launcher (CARRTRUK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066905
     },
     {
       "name": "Ekranoplan Aircraft Carrier (EKRACARR) Armor Plating I",
@@ -3650,6 +3958,20 @@
       "id": 81064691
     },
     {
+      "name": "Enforcer (BFRT) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066909
+    },
+    {
+      "name": "Enforcer (BFRT) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066910
+    },
+    {
       "name": "Enforcer (BFRT) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -3669,6 +3991,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064071
+    },
+    {
+      "name": "Engineer (ENGINEER) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066912
     },
     {
       "name": "Engineer (ENGINEER) Logistics I",
@@ -3732,6 +4061,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064696
+    },
+    {
+      "name": "Engineer (ENGINEER) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066914
     },
     {
       "name": "Flak Corvette (FLAKCORV) Armor Plating I",
@@ -3832,6 +4168,13 @@
       "id": 81064697
     },
     {
+      "name": "Flak Hovercraft (HVCT) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066915
+    },
+    {
       "name": "Flak Hovercraft (HVCT) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -3916,6 +4259,20 @@
       "id": 81064706
     },
     {
+      "name": "Flak Hovercraft (HVCT) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066916
+    },
+    {
+      "name": "Flak Hovercraft (HVCT) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066917
+    },
+    {
       "name": "Flak Hovercraft (HVCT) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -3942,6 +4299,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066100
+    },
+    {
+      "name": "Flame Tank (FTNK) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066919
     },
     {
       "name": "Flame Tank (FTNK) Drill I",
@@ -4026,6 +4390,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064712
+    },
+    {
+      "name": "Flame Tank (FTNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066921
+    },
+    {
+      "name": "Flame Tank (FTNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066922
     },
     {
       "name": "Flame Tank (FTNK) Weapon Tuning I",
@@ -4138,6 +4516,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066104
+    },
+    {
+      "name": "Frigate (FRIGATE) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066924
     },
     {
       "name": "Frigate (FRIGATE) Drill I",
@@ -4287,6 +4672,13 @@
       "id": 81064720
     },
     {
+      "name": "GDI Grenadier (E2) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066929
+    },
+    {
       "name": "GDI Grenadier (E2) Logistics I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -4355,6 +4747,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064727
+    },
+    {
+      "name": "GDI Grenadier (E2) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066931
     },
     {
       "name": "GDI Grenadier (E2) Weapon Tuning I",
@@ -4483,6 +4882,13 @@
       "id": 81064088
     },
     {
+      "name": "GDI Mammoth Tank (HTNK) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066933
+    },
+    {
       "name": "GDI Mammoth Tank (HTNK) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -4558,6 +4964,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064742
+    },
+    {
+      "name": "GDI Mammoth Tank (HTNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066936
+    },
+    {
+      "name": "GDI Mammoth Tank (HTNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066937
     },
     {
       "name": "GDI Mammoth Tank (HTNK) Weapon Tuning I",
@@ -4665,6 +5085,20 @@
       "id": 81064747
     },
     {
+      "name": "GDI Medium Tank (MTNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066940
+    },
+    {
+      "name": "GDI Medium Tank (MTNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066941
+    },
+    {
       "name": "GDI Medium Tank (MTNK) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -4754,6 +5188,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064751
+    },
+    {
+      "name": "GDI Mobile Construction Vehicle (GMCV) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066943
+    },
+    {
+      "name": "GDI Mobile Construction Vehicle (GMCV) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066944
     },
     {
       "name": "GDI Repair Ship (ESCORTG) Armor Plating I",
@@ -5022,6 +5470,20 @@
       "id": 81064771
     },
     {
+      "name": "Gatling Tank (GTNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066946
+    },
+    {
+      "name": "Gatling Tank (GTNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066947
+    },
+    {
       "name": "Gatling Tank (GTNK) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -5048,6 +5510,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065663
+    },
+    {
+      "name": "Grenade Launcher (GRENL) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066949
     },
     {
       "name": "Grenade Launcher (GRENL) Logistics I",
@@ -5118,6 +5587,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065670
+    },
+    {
+      "name": "Grenade Launcher (GRENL) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066951
     },
     {
       "name": "Grenade Launcher (GRENL) Weapon Tuning I",
@@ -5230,6 +5706,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066119
+    },
+    {
+      "name": "Gunboat (BOAT) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066953
     },
     {
       "name": "Gunboat (BOAT) Drill I",
@@ -5428,6 +5911,20 @@
       "id": 81064787
     },
     {
+      "name": "Harbinger (SCRINTNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066958
+    },
+    {
+      "name": "Harbinger (SCRINTNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066959
+    },
+    {
       "name": "Harbinger (SCRINTNK) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -5547,6 +6044,20 @@
       "id": 81066786
     },
     {
+      "name": "Heavy APC (APC2) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066962
+    },
+    {
+      "name": "Heavy APC (APC2) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066963
+    },
+    {
       "name": "Heavy APC (APC2) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -5566,6 +6077,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064789
+    },
+    {
+      "name": "Heavy Artillery (LTNKCRUS) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066965
     },
     {
       "name": "Heavy Artillery (LTNKCRUS) Drill I",
@@ -5652,6 +6170,20 @@
       "id": 81064798
     },
     {
+      "name": "Heavy Artillery (LTNKCRUS) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066967
+    },
+    {
+      "name": "Heavy Artillery (LTNKCRUS) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066968
+    },
+    {
       "name": "Heavy Artillery (LTNKCRUS) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -5678,6 +6210,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066127
+    },
+    {
+      "name": "Heavy Raider (RAIDER) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066970
     },
     {
       "name": "Heavy Raider (RAIDER) Drill I",
@@ -5764,6 +6303,13 @@
       "id": 81065681
     },
     {
+      "name": "Heavy Raider (RAIDER) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066972
+    },
+    {
       "name": "Heavy Raider (RAIDER) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -5783,6 +6329,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064122
+    },
+    {
+      "name": "Heavy Tank (3TNK) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066974
     },
     {
       "name": "Heavy Tank (3TNK) Drill I",
@@ -5869,6 +6422,20 @@
       "id": 81064804
     },
     {
+      "name": "Heavy Tank (3TNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066976
+    },
+    {
+      "name": "Heavy Tank (3TNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066977
+    },
+    {
       "name": "Heavy Tank (3TNK) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -5895,6 +6462,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065684
+    },
+    {
+      "name": "Hijacker (HIJACK) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066979
     },
     {
       "name": "Hijacker (HIJACK) Logistics I",
@@ -5960,6 +6534,13 @@
       "id": 81065690
     },
     {
+      "name": "Hijacker (HIJACK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066981
+    },
+    {
       "name": "Hind (HIND) Armor Plating I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -5972,6 +6553,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066131
+    },
+    {
+      "name": "Hind (HIND) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066982
     },
     {
       "name": "Hind (HIND) Drill I",
@@ -6072,6 +6660,13 @@
       "id": 81066133
     },
     {
+      "name": "Hover MLRS (HVCSAM) (HVCSAM) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066983
+    },
+    {
       "name": "Hover MLRS (HVCSAM) (HVCSAM) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -6156,6 +6751,20 @@
       "id": 81064819
     },
     {
+      "name": "Hover MLRS (HVCSAM) (HVCSAM) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066985
+    },
+    {
+      "name": "Hover MLRS (HVCSAM) (HVCSAM) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066986
+    },
+    {
       "name": "Hover MLRS (HVCSAM) (HVCSAM) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -6175,6 +6784,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066135
+    },
+    {
+      "name": "Hover MLRS (HVR) (HVR) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066988
     },
     {
       "name": "Hover MLRS (HVR) (HVR) Drill I",
@@ -6261,6 +6877,20 @@
       "id": 81064830
     },
     {
+      "name": "Hover MLRS (HVR) (HVR) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066991
+    },
+    {
+      "name": "Hover MLRS (HVR) (HVR) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066992
+    },
+    {
       "name": "Hover MLRS (HVR) (HVR) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -6287,6 +6917,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066794
+    },
+    {
+      "name": "Hum-vee (JEEP) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066994
     },
     {
       "name": "Hum-vee (JEEP) Drill I",
@@ -6366,6 +7003,13 @@
       "id": 81064836
     },
     {
+      "name": "Hum-vee (JEEP) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066996
+    },
+    {
       "name": "Hum-vee (JEEP) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -6392,6 +7036,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066140
+    },
+    {
+      "name": "Ilhemoth (ILHEMOTH) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066998
     },
     {
       "name": "Ilhemoth (ILHEMOTH) Command Capacity I",
@@ -6483,6 +7134,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064846
+    },
+    {
+      "name": "Ilhemoth (ILHEMOTH) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81066999
+    },
+    {
+      "name": "Ilhemoth (ILHEMOTH) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067000
     },
     {
       "name": "Ilhemoth (ILHEMOTH) Weapon Tuning I",
@@ -6595,6 +7260,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064857
+    },
+    {
+      "name": "Illuminator (PLSM) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067002
+    },
+    {
+      "name": "Illuminator (PLSM) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067003
     },
     {
       "name": "Illuminator (PLSM) Weapon Tuning I",
@@ -6891,6 +7570,13 @@
       "id": 81066146
     },
     {
+      "name": "Lun Attack Ekranoplan (LUN) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067009
+    },
+    {
       "name": "Lun Attack Ekranoplan (LUN) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -7059,11 +7745,32 @@
       "id": 81064877
     },
     {
+      "name": "M.A.D. Tank (QTNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067012
+    },
+    {
+      "name": "M.A.D. Tank (QTNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067013
+    },
+    {
       "name": "MIG (MIG) Armor Plating I",
       "classification": "useful",
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064180
+    },
+    {
+      "name": "MIG (MIG) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067014
     },
     {
       "name": "MIG (MIG) Drill I",
@@ -7164,6 +7871,13 @@
       "id": 81066151
     },
     {
+      "name": "Machine-Gunner (MGI) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067017
+    },
+    {
       "name": "Machine-Gunner (MGI) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -7176,6 +7890,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065594
+    },
+    {
+      "name": "Machine-Gunner (MGI) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067019
     },
     {
       "name": "Machine-Gunner (MGI) Logistics I",
@@ -7246,6 +7967,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065601
+    },
+    {
+      "name": "Machine-Gunner (MGI) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067021
     },
     {
       "name": "Machine-Gunner (MGI) Weapon Tuning I",
@@ -7346,6 +8074,13 @@
       "id": 81064887
     },
     {
+      "name": "Mammoth Artillery (HTNKARTY) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067023
+    },
+    {
       "name": "Mammoth Artillery (HTNKARTY) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -7423,6 +8158,20 @@
       "id": 81064896
     },
     {
+      "name": "Mammoth Artillery (HTNKARTY) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067025
+    },
+    {
+      "name": "Mammoth Artillery (HTNKARTY) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067026
+    },
+    {
       "name": "Mammoth Artillery (HTNKARTY) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -7442,6 +8191,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064193
+    },
+    {
+      "name": "Mechanic (MECH) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067028
     },
     {
       "name": "Mechanic (MECH) Logistics I",
@@ -7514,6 +8270,13 @@
       "id": 81064902
     },
     {
+      "name": "Mechanic (MECH) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067030
+    },
+    {
       "name": "Mechanic (MECH) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -7533,6 +8296,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064199
+    },
+    {
+      "name": "Medic (MEDIC) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067031
     },
     {
       "name": "Medic (MEDIC) Logistics I",
@@ -7603,6 +8373,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064907
+    },
+    {
+      "name": "Medic (MEDIC) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067033
     },
     {
       "name": "Medic (MEDIC) Weapon Tuning I",
@@ -7717,6 +8494,20 @@
       "id": 81064917
     },
     {
+      "name": "Microwave Tank (MWAVE) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067034
+    },
+    {
+      "name": "Microwave Tank (MWAVE) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067035
+    },
+    {
       "name": "Minigunner (E1) Armor Plating I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -7743,6 +8534,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064206
+    },
+    {
+      "name": "Minigunner (E1) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067038
     },
     {
       "name": "Minigunner (E1) Logistics I",
@@ -7815,6 +8613,13 @@
       "id": 81064922
     },
     {
+      "name": "Minigunner (E1) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067040
+    },
+    {
       "name": "Minigunner (E1) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -7834,6 +8639,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066159
+    },
+    {
+      "name": "Missile Cruiser (MCRUISE) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067042
     },
     {
       "name": "Missile Cruiser (MCRUISE) Drill I",
@@ -7927,6 +8739,13 @@
       "id": 81064222
     },
     {
+      "name": "Missile Submarine (MSUB) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067045
+    },
+    {
       "name": "Missile Submarine (MSUB) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -8018,6 +8837,13 @@
       "id": 81065603
     },
     {
+      "name": "Missile Tank (TTNKMSL) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067049
+    },
+    {
       "name": "Missile Tank (TTNKMSL) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -8100,6 +8926,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065612
+    },
+    {
+      "name": "Missile Tank (TTNKMSL) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067052
+    },
+    {
+      "name": "Missile Tank (TTNKMSL) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067053
     },
     {
       "name": "Missile Tank (TTNKMSL) Weapon Tuning I",
@@ -8200,6 +9040,20 @@
       "id": 81065710
     },
     {
+      "name": "Mobile Repair Vehicle (MRV) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067055
+    },
+    {
+      "name": "Mobile Repair Vehicle (MRV) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067056
+    },
+    {
       "name": "Mobile Repair Vehicle (MRV) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -8219,6 +9073,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064962
+    },
+    {
+      "name": "Mobile SAM-Site (MWAVEMSAM) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067057
     },
     {
       "name": "Mobile SAM-Site (MWAVEMSAM) Drill I",
@@ -8303,6 +9164,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064971
+    },
+    {
+      "name": "Mobile SAM-Site (MWAVEMSAM) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067060
+    },
+    {
+      "name": "Mobile SAM-Site (MWAVEMSAM) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067061
     },
     {
       "name": "Mobile SAM-Site (MWAVEMSAM) Weapon Tuning I",
@@ -8396,11 +9271,32 @@
       "id": 81064980
     },
     {
+      "name": "Mobile Sensor Array (MSA) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067063
+    },
+    {
+      "name": "Mobile Sensor Array (MSA) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067064
+    },
+    {
       "name": "Naval Artillery (COASTARTY) Armor Plating I",
       "classification": "useful",
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064981
+    },
+    {
+      "name": "Naval Artillery (COASTARTY) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067065
     },
     {
       "name": "Naval Artillery (COASTARTY) Drill I",
@@ -8501,6 +9397,13 @@
       "id": 81064992
     },
     {
+      "name": "Nod Artillery (ARTY) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067066
+    },
+    {
       "name": "Nod Artillery (ARTY) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -8585,6 +9488,20 @@
       "id": 81065001
     },
     {
+      "name": "Nod Artillery (ARTY) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067068
+    },
+    {
+      "name": "Nod Artillery (ARTY) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067069
+    },
+    {
       "name": "Nod Artillery (ARTY) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -8611,6 +9528,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066798
+    },
+    {
+      "name": "Nod Buggy (BGGY) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067071
     },
     {
       "name": "Nod Buggy (BGGY) Drill I",
@@ -8690,6 +9614,13 @@
       "id": 81065007
     },
     {
+      "name": "Nod Buggy (BGGY) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067073
+    },
+    {
       "name": "Nod Buggy (BGGY) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -8723,6 +9654,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064266
+    },
+    {
+      "name": "Nod Flamethrower Infantry (E4) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067076
     },
     {
       "name": "Nod Flamethrower Infantry (E4) Logistics I",
@@ -8793,6 +9731,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065012
+    },
+    {
+      "name": "Nod Flamethrower Infantry (E4) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067078
     },
     {
       "name": "Nod Flamethrower Infantry (E4) Weapon Tuning I",
@@ -9075,6 +10020,20 @@
       "id": 81065026
     },
     {
+      "name": "Nod Light Tank (LTNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067081
+    },
+    {
+      "name": "Nod Light Tank (LTNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067082
+    },
+    {
       "name": "Nod Light Tank (LTNK) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -9164,6 +10123,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065030
+    },
+    {
+      "name": "Nod Mobile Construction Vehicle (NMCV) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067084
+    },
+    {
+      "name": "Nod Mobile Construction Vehicle (NMCV) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067085
     },
     {
       "name": "Nod Nuclear Strike Additional Launch Site I",
@@ -9495,6 +10468,20 @@
       "id": 81065050
     },
     {
+      "name": "Object 279 (O279) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067087
+    },
+    {
+      "name": "Object 279 (O279) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067088
+    },
+    {
       "name": "Object 279 (O279) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -9670,6 +10657,13 @@
       "id": 81065060
     },
     {
+      "name": "Ore Truck (RAHARV) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067092
+    },
+    {
       "name": "Paradrop Chem Warrior Reinforcements I",
       "classification": "useful",
       "category": "power_buffs",
@@ -9796,6 +10790,13 @@
       "id": 81065061
     },
     {
+      "name": "Phase Tank (PTNK) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067093
+    },
+    {
       "name": "Phase Tank (PTNK) Command Capacity I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -9885,6 +10886,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065070
+    },
+    {
+      "name": "Phase Tank (PTNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067096
+    },
+    {
+      "name": "Phase Tank (PTNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067097
     },
     {
       "name": "Phase Tank (PTNK) Weapon Tuning I",
@@ -10139,6 +11154,13 @@
       "id": 81066192
     },
     {
+      "name": "Quad Tank (SHILKA) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067101
+    },
+    {
       "name": "Quad Tank (SHILKA) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -10221,6 +11243,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065085
+    },
+    {
+      "name": "Quad Tank (SHILKA) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067103
+    },
+    {
+      "name": "Quad Tank (SHILKA) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067104
     },
     {
       "name": "Quad Tank (SHILKA) Weapon Tuning I",
@@ -10335,6 +11371,20 @@
       "id": 81065096
     },
     {
+      "name": "Railgun Tank (TNKN) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067106
+    },
+    {
+      "name": "Railgun Tank (TNKN) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067107
+    },
+    {
       "name": "Railgun Tank (TNKN) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -10361,6 +11411,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066802
+    },
+    {
+      "name": "Ranger (RANG) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067108
     },
     {
       "name": "Ranger (RANG) Drill I",
@@ -10440,6 +11497,13 @@
       "id": 81065102
     },
     {
+      "name": "Ranger (RANG) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067110
+    },
+    {
       "name": "Ranger (RANG) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -10459,6 +11523,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064302
+    },
+    {
+      "name": "Recon Bike (BIKE) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067112
     },
     {
       "name": "Recon Bike (BIKE) Drill I",
@@ -10536,6 +11607,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065107
+    },
+    {
+      "name": "Recon Bike (BIKE) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067115
     },
     {
       "name": "Recon Bike (BIKE) Weapon Tuning I",
@@ -10671,6 +11749,13 @@
       "id": 81065980
     },
     {
+      "name": "Rifle Infantry (E1A) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067118
+    },
+    {
       "name": "Rifle Infantry (E1A) Logistics I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -10741,6 +11826,13 @@
       "id": 81065988
     },
     {
+      "name": "Rifle Infantry (E1A) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067120
+    },
+    {
       "name": "Rifle Infantry (E1A) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -10760,6 +11852,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065113
+    },
+    {
+      "name": "Rocket Hum-vee (JEEPPTNK) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067122
     },
     {
       "name": "Rocket Hum-vee (JEEPPTNK) Drill I",
@@ -10839,6 +11938,13 @@
       "id": 81065122
     },
     {
+      "name": "Rocket Hum-vee (JEEPPTNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067124
+    },
+    {
       "name": "Rocket Hum-vee (JEEPPTNK) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -10865,6 +11971,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066204
+    },
+    {
+      "name": "Rocket Launcher (MSAM) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067125
     },
     {
       "name": "Rocket Launcher (MSAM) Drill I",
@@ -10951,6 +12064,20 @@
       "id": 81065128
     },
     {
+      "name": "Rocket Launcher (MSAM) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067128
+    },
+    {
+      "name": "Rocket Launcher (MSAM) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067129
+    },
+    {
       "name": "Rocket Launcher (MSAM) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -10977,6 +12104,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065992
+    },
+    {
+      "name": "Rocket Soldier (E3A) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067132
     },
     {
       "name": "Rocket Soldier (E3A) Logistics I",
@@ -11047,6 +12181,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066000
+    },
+    {
+      "name": "Rocket Soldier (E3A) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067135
     },
     {
       "name": "Rocket Soldier (E3A) Weapon Tuning I",
@@ -11259,6 +12400,13 @@
       "id": 81066210
     },
     {
+      "name": "SSM Launcher (MLRS) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067137
+    },
+    {
       "name": "SSM Launcher (MLRS) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -11341,6 +12489,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065133
+    },
+    {
+      "name": "SSM Launcher (MLRS) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067139
+    },
+    {
+      "name": "SSM Launcher (MLRS) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067140
     },
     {
       "name": "SSM Launcher (MLRS) Weapon Tuning I",
@@ -11460,6 +12622,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066214
+    },
+    {
+      "name": "Scarab Speedboat (SPEEDBOAT) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067144
     },
     {
       "name": "Scarab Speedboat (SPEEDBOAT) Drill I",
@@ -11637,6 +12806,13 @@
       "id": 81064364
     },
     {
+      "name": "Shock Trooper (SHOK) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067148
+    },
+    {
       "name": "Shock Trooper (SHOK) Logistics I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -11707,6 +12883,13 @@
       "id": 81065148
     },
     {
+      "name": "Shock Trooper (SHOK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067150
+    },
+    {
       "name": "Shock Trooper (SHOK) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -11740,6 +12923,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064370
+    },
+    {
+      "name": "Soviet Flamethrower Infantry (E4S) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067153
     },
     {
       "name": "Soviet Flamethrower Infantry (E4S) Logistics I",
@@ -11812,6 +13002,13 @@
       "id": 81065165
     },
     {
+      "name": "Soviet Flamethrower Infantry (E4S) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067155
+    },
+    {
       "name": "Soviet Flamethrower Infantry (E4S) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -11838,6 +13035,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065168
+    },
+    {
+      "name": "Soviet Grenadier (E2S) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067158
     },
     {
       "name": "Soviet Grenadier (E2S) Logistics I",
@@ -11910,6 +13114,13 @@
       "id": 81065175
     },
     {
+      "name": "Soviet Grenadier (E2S) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067160
+    },
+    {
       "name": "Soviet Grenadier (E2S) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -11922,6 +13133,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065177
+    },
+    {
+      "name": "Soviet Hovercraft Transport (SLST) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067162
     },
     {
       "name": "Soviet Hovercraft Transport (SLST) Drill I",
@@ -12036,6 +13254,13 @@
       "id": 81064374
     },
     {
+      "name": "Soviet Mammoth Tank (4TNK) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067165
+    },
+    {
       "name": "Soviet Mammoth Tank (4TNK) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -12111,6 +13336,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065193
+    },
+    {
+      "name": "Soviet Mammoth Tank (4TNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067168
+    },
+    {
+      "name": "Soviet Mammoth Tank (4TNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067169
     },
     {
       "name": "Soviet Mammoth Tank (4TNK) Weapon Tuning I",
@@ -12202,6 +13441,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065197
+    },
+    {
+      "name": "Soviet Mobile Construction Vehicle (SMCV) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067171
+    },
+    {
+      "name": "Soviet Mobile Construction Vehicle (SMCV) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067172
     },
     {
       "name": "Soviet Nuclear Strike Additional Launch Site I",
@@ -12344,6 +13597,13 @@
       "id": 81064385
     },
     {
+      "name": "Spy (SPY) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067173
+    },
+    {
       "name": "Spy (SPY) Logistics I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -12405,6 +13665,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065223
+    },
+    {
+      "name": "Spy (SPY) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067175
     },
     {
       "name": "Starting Credits +1,000",
@@ -12519,6 +13786,20 @@
       "id": 81065732
     },
     {
+      "name": "Stealth APC (STAPC) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067177
+    },
+    {
+      "name": "Stealth APC (STAPC) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067178
+    },
+    {
       "name": "Stealth APC (STAPC) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -12603,6 +13884,13 @@
       "id": 81064390
     },
     {
+      "name": "Stealth Tank (STNK) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067180
+    },
+    {
       "name": "Stealth Tank (STNK) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -12678,6 +13966,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065227
+    },
+    {
+      "name": "Stealth Tank (STNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067183
+    },
+    {
+      "name": "Stealth Tank (STNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067184
     },
     {
       "name": "Stealth Tank (STNK) Weapon Tuning I",
@@ -12792,6 +14094,13 @@
       "id": 81066815
     },
     {
+      "name": "TD APC (APC) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067188
+    },
+    {
       "name": "TD APC (APC) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -12874,6 +14183,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065247
+    },
+    {
+      "name": "TD APC (APC) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067190
+    },
+    {
+      "name": "TD APC (APC) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067191
     },
     {
       "name": "TD APC (APC) Weapon Tuning I",
@@ -12981,6 +14304,20 @@
       "id": 81065743
     },
     {
+      "name": "Tank Destroyer (TNKD) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067194
+    },
+    {
+      "name": "Tank Destroyer (TNKD) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067195
+    },
+    {
       "name": "Tank Destroyer (TNKD) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -13014,6 +14351,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064408
+    },
+    {
+      "name": "Tanya (TANYA) Hazmat Equipment I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067198
     },
     {
       "name": "Tanya (TANYA) Logistics I",
@@ -13084,6 +14428,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065253
+    },
+    {
+      "name": "Tanya (TANYA) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067200
     },
     {
       "name": "Tanya (TANYA) Weapon Tuning I",
@@ -13196,6 +14547,20 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065263
+    },
+    {
+      "name": "Termite (TERMITE) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067203
+    },
+    {
+      "name": "Termite (TERMITE) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067204
     },
     {
       "name": "Tesla Coil (RATSLA) Armor Plating I",
@@ -13401,6 +14766,20 @@
       "id": 81065268
     },
     {
+      "name": "Tesla Tank (TTNK) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067206
+    },
+    {
+      "name": "Tesla Tank (TTNK) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067207
+    },
+    {
       "name": "Tesla Tank (TTNK) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -13485,11 +14864,25 @@
       "id": 81065272
     },
     {
+      "name": "Tiberium Harvester (TDHARV) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067209
+    },
+    {
       "name": "Torpedo Boat (TORPBOAT) (TORPBOAT) Armor Plating I",
       "classification": "useful",
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065753
+    },
+    {
+      "name": "Torpedo Boat (TORPBOAT) (TORPBOAT) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067210
     },
     {
       "name": "Torpedo Boat (TORPBOAT) (TORPBOAT) Drill I",
@@ -13581,6 +14974,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065764
+    },
+    {
+      "name": "Torpedo Boat (TORPCAT) (TORPCAT) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067213
     },
     {
       "name": "Torpedo Boat (TORPCAT) (TORPCAT) Drill I",
@@ -14703,6 +16103,20 @@
       "id": 81065374
     },
     {
+      "name": "V2 Launcher (V2RL) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067215
+    },
+    {
+      "name": "V2 Launcher (V2RL) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067216
+    },
+    {
       "name": "V2 Launcher (V2RL) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -14799,6 +16213,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065379
+    },
+    {
+      "name": "Volkov (VOLKOV) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067219
     },
     {
       "name": "Volkov (VOLKOV) Weapon Tuning I",
@@ -14913,6 +16334,20 @@
       "id": 81065400
     },
     {
+      "name": "X-O Power Suit (XO) Tiberium Adaptation I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067222
+    },
+    {
+      "name": "X-O Power Suit (XO) Veinproof Armor I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067223
+    },
+    {
       "name": "X-O Power Suit (XO) Weapon Tuning I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -14932,6 +16367,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81066253
+    },
+    {
+      "name": "Yak (YAK) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067225
     },
     {
       "name": "Yak (YAK) Drill I",
@@ -17533,7 +18975,7 @@
       ]
     }
   ],
-  "catalogue_checksum": "753d464244779be78288b9d662fde7a84105b8e305c5efe8e648f2dd684a5d92",
+  "catalogue_checksum": "7d3b5e88d755f3d5aad185ff9ab9701d99db758e0ae3f62846fd85a76d1d2e6a",
   "locations": [
     {
       "name": "Tutorial Mission 1 - Mission Complete - Reward 1",

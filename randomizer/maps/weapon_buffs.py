@@ -208,7 +208,8 @@ def unit_weapon_buff_rules(
                 'health', 'armor', 'sight', 'ammo', 'passenger_capacity',
                 'open_topped', 'self_healing', 'self_healing_cap',
                 'self_healing_rate', 'cloak', 'sensors', 'cost', 'speed',
-                'amphibious',
+                'amphibious', 'tiberium_adaptation', 'hazmat_equipment',
+                'veinproof_armor',
             ):
                 if buff_type in direct_types and apply_unit_buff_value(
                     unit_values,
@@ -242,7 +243,7 @@ def unit_weapon_buff_rules(
                     )
                     continue
                 weapon_values = {}
-                for buff_type in ('damage', 'range', 'reload'):
+                for buff_type in ('damage', 'range', 'reload', 'burst_fire'):
                     if buff_type in weapon_buff_types:
                         applied = (
                             apply_weapon_buff_value(
@@ -397,6 +398,12 @@ def native_variant_unit_buff_rules(
             'damage': parse_float(
                 _value_case_insensitive(base_values, 'Damage', 0), 0
             ),
+            'buff_safe': str(
+                _value_case_insensitive(base_values, 'Spawner', '')
+            ).casefold() not in {'yes', 'true', '1'},
+            'burst': parse_float(
+                _value_case_insensitive(base_values, 'Burst', 1), 1
+            ),
             'range': parse_float(
                 _value_case_insensitive(base_values, 'Range', 0), 0
             ),
@@ -405,7 +412,7 @@ def native_variant_unit_buff_rules(
             ),
         }
         weapon_values = {}
-        for buff_type in ('damage', 'range', 'reload'):
+        for buff_type in ('damage', 'range', 'reload', 'burst_fire'):
             if buff_type in weapon_buff_types:
                 apply_weapon_buff_value(
                     weapon_values,

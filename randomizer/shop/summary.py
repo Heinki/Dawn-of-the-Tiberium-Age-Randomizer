@@ -7,7 +7,7 @@ from randomizer.rewards.enemy_scaling import enemy_effect_text
 from .config import SHOP_CONFIG
 from .economy import mission_reward
 from .model import RunStatus
-from .modifiers import modifier_difficulty
+from .modifiers import modifier_difficulty, shop_pricing_modifier_lines
 from .text import gem_text
 
 
@@ -46,6 +46,7 @@ def run_modifier_reward_delta(
     mission_modifier=None,
     challenge_hunter_level=0,
     enemy_buff_count=0,
+    run=None,
     config=SHOP_CONFIG,
 ):
     """Return exact Ore/Gem change caused by selected run modifiers."""
@@ -56,6 +57,7 @@ def run_modifier_reward_delta(
         modifiers=modifiers,
         mission_modifier=mission_modifier,
         challenge_hunter_level=challenge_hunter_level,
+        run=run,
         enemy_buff_count=enemy_buff_count,
         config=config,
     )
@@ -65,6 +67,7 @@ def run_modifier_reward_delta(
         modifiers=(),
         mission_modifier=mission_modifier,
         challenge_hunter_level=challenge_hunter_level,
+        run=run,
         enemy_buff_count=enemy_buff_count,
         config=config,
     )
@@ -90,6 +93,7 @@ def run_modifier_reward_lines(
     mission_modifier=None,
     challenge_hunter_level=0,
     enemy_buff_count=0,
+    run=None,
     config=SHOP_CONFIG,
 ):
     """Attribute exact reward deltas to run modifiers in selected order."""
@@ -97,6 +101,7 @@ def run_modifier_reward_lines(
         victory_coin_bonus_level=victory_coin_bonus_level,
         mission_modifier=mission_modifier,
         challenge_hunter_level=challenge_hunter_level,
+        run=run,
         enemy_buff_count=enemy_buff_count,
         config=config,
     )
@@ -128,6 +133,7 @@ def reward_breakdown_lines(
     mission_modifier=None,
     challenge_hunter_level=0,
     enemy_buff_count=0,
+    run=None,
     config=SHOP_CONFIG,
 ):
     definition = config.mission_rewards[mission_class]
@@ -137,6 +143,7 @@ def reward_breakdown_lines(
         modifiers=modifiers,
         mission_modifier=mission_modifier,
         challenge_hunter_level=challenge_hunter_level,
+        run=run,
         enemy_buff_count=enemy_buff_count,
         config=config,
     )
@@ -151,6 +158,7 @@ def reward_breakdown_lines(
             modifiers=modifiers,
             mission_modifier=mission_modifier,
             challenge_hunter_level=challenge_hunter_level,
+            run=run,
             enemy_buff_count=enemy_buff_count,
             config=config,
         )
@@ -225,6 +233,7 @@ def run_summary_lines(profile, run, mission_titles=None, config=SHOP_CONFIG):
             if run.modifiers else 'None'
         ),
     ]
+    lines.extend(shop_pricing_modifier_lines(run, config))
     if run.status is RunStatus.FAILED:
         if run.failed_mission_code == 'GAVE_UP':
             lines.append(f'Run given up at stage {run.failed_stage}.')

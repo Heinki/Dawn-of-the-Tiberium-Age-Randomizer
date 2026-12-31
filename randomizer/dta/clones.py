@@ -1179,6 +1179,27 @@ def _unit_overrides(values, counts, target):
             counts['self_healing_rate'],
             values.get('SelfHealingRate') or target.get('self_healing_rate'),
         ))
+    ground_unit = target.get('category') == 'infantry' or (
+        target.get('category') == 'vehicles' and not target.get('naval')
+    )
+    if (
+        counts['tiberium_adaptation']
+        and ground_unit
+        and not target.get('tiberium_heal')
+    ):
+        overrides['TiberiumHeal'] = 'yes'
+    if (
+        counts['hazmat_equipment']
+        and target.get('category') == 'infantry'
+        and not target.get('tiberium_proof')
+    ):
+        overrides['TiberiumProof'] = 'yes'
+    if (
+        counts['veinproof_armor']
+        and ground_unit
+        and not target.get('immune_to_veins')
+    ):
+        overrides['ImmuneToVeins'] = 'yes'
     if counts['amphibious']:
         overrides.update(amphibious_drive_overrides(values, target))
     return overrides
@@ -1247,6 +1268,21 @@ def _weapon_overrides(values, counts):
                     overrides['Damage'] = str(final_damage)
         except (TypeError, ValueError):
             pass
+    if (
+        counts['burst_fire']
+        and values.get('Spawner', '').casefold() not in {'yes', 'true', '1'}
+    ):
+        try:
+            base_burst = int(float(values.get('Burst', 1)))
+        except (TypeError, ValueError):
+            base_burst = 1
+        if 2 <= base_burst <= 4:
+            final_burst = base_burst + min(
+                int(BUFF_EFFECTS['burst_fire']['stack_limit']),
+                int(counts['burst_fire']),
+            )
+            if final_burst > base_burst:
+                overrides['Burst'] = str(final_burst)
     if counts['reload'] or counts['shop_reload']:
         try:
             base_rof = int(float(values.get('ROF')))
@@ -1322,6 +1358,14 @@ def _effective_buff_counts(values, target, counts, combined):
             continue
         single = Counter({buff_type: count})
         if _unit_overrides(values, single, target):
+            effective[buff_type] = count
+            continue
+        if buff_type == 'burst_fire' and any(
+            _weapon_overrides(weapon_values, single)
+            for weapon_key in WEAPON_KEYS
+            if (weapon_id := str(values.get(weapon_key) or '').strip())
+            and (weapon_values := effective_section(combined, weapon_id))
+        ):
             effective[buff_type] = count
             continue
         if buff_type not in {
@@ -1759,7 +1803,8 @@ def unit_specific_buff_rules(
                 'reload', 'range', 'sight', 'ammo', 'passenger_capacity',
                 'build_limit', 'cloak', 'sensors', 'self_healing',
                 'self_healing_cap', 'self_healing_rate', 'area', 'amphibious',
-                'rapid_rearm',
+                'rapid_rearm', 'tiberium_adaptation', 'hazmat_equipment',
+                'veinproof_armor', 'burst_fire',
             }
         ):
             continue
@@ -2289,7 +2334,8 @@ def unit_specific_buff_rules(
         weapon_clones = {}
         warhead_clones = {}
         if {
-            'damage', 'range', 'reload', 'area', 'shop_damage',
+            'damage', 'range', 'reload', 'area', 'burst_fire',
+            'shop_damage',
             'shop_reload',
         }.intersection(counts):
             for weapon_key in WEAPON_KEYS:
@@ -2556,7 +2602,9 @@ def unit_specific_buff_rules(
                                 warhead_clones[warhead_marker] = (
                                     linked_warhead_clone
                                 )
-                    if not overrides and not linked_warhead_clone:
+                    if (
+                        not overrides and not linked_warhead_clone
+                    ):
                         continue
                     linked_weapon = _clone_id(
                         f'{linked_source}_{weapon_id}', 'PLAYER', occupied

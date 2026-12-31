@@ -894,7 +894,8 @@ class ShopController(ShopPolishController):
 
     def _active_shop_mission_modifier(self, run):
         return active_mission_modifier(
-            run, challenge_slots=self._shop_challenge_slots()
+            run, challenge_slots=self._shop_challenge_slots(),
+            mission=self._shop_mission(run.selected_mission_code) if run is not None else None,
         )
 
     def shop_mission_difficulty_label(self, run, mission_code):

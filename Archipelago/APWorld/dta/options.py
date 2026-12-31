@@ -508,6 +508,9 @@ class EnabledBuffTypes(OptionSet):
         "range", "sight", "ammo", "passenger_capacity", "build_limit", "cloak",
         "sensors", "self_healing", "self_healing_cap", "self_healing_rate",
         "area",
+        "burst_fire", "hazmat_equipment",
+        "tiberium_adaptation",
+        "veinproof_armor",
     })
 
 
@@ -547,6 +550,9 @@ class UnitBuffWeights(OptionCounter):
         "self_healing_rate", "area", "amphibious", "sight", "ammo", "rapid_rearm",
         "passenger_capacity", "open_topped", "cloak", "sensors", "veteran",
         "build_limit", "building_limit", "other",
+        "burst_fire", "hazmat_equipment",
+        "tiberium_adaptation",
+        "veinproof_armor",
     })
     min = 0
     max = 100

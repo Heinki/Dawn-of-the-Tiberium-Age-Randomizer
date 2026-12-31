@@ -323,7 +323,10 @@ def normalize_shop_run(
     if receipts:
         from randomizer.config.static import load_static_config
         from .catalogue import canonical_reward_for_id
-        effect_ids = {'', *load_static_config('shop_mode.json')['mission_effects']}
+        mission_effects = load_static_config('shop_mode.json')['mission_effects']
+        effect_ids = {'', *mission_effects}
+        challenge_ids = {'', *(key for key, definition in mission_effects.items()
+                               if definition.get('enemy_reward_id'))}
     for key, receipt in receipts.items():
         parts = str(key).split(':', 2)
         if (len(parts) != 3 or not parts[0].isdigit() or int(parts[0]) < 1
@@ -336,6 +339,9 @@ def normalize_shop_run(
             raise ShopStateError('Invalid co-op challenge receipt.')
         if receipt['mission_modifier_id'] not in effect_ids:
             raise ShopStateError('Unknown co-op mission modifier in receipt.')
+        extra_id = receipt.get('black_market_challenge_id', '')
+        if not isinstance(extra_id, str) or extra_id not in challenge_ids:
+            raise ShopStateError('Unknown Black Market challenge in receipt.')
         for reward_id in receipt['enemy_reward_ids']:
             try:
                 reward = canonical_reward_for_id(reward_id)

@@ -220,6 +220,26 @@ def apply_unit_buff_value(values, target, buff_type, count):
         )
         if rate_key != 'SelfHealingRate':
             values.pop(rate_key, None)
+    elif buff_type == 'tiberium_adaptation':
+        if (
+            target.get('category') not in {'infantry', 'vehicles'}
+            or (target.get('category') == 'vehicles' and target.get('naval'))
+            or target.get('tiberium_heal')
+        ):
+            return False
+        values['TiberiumHeal'] = 'yes'
+    elif buff_type == 'hazmat_equipment':
+        if target.get('category') != 'infantry' or target.get('tiberium_proof'):
+            return False
+        values['TiberiumProof'] = 'yes'
+    elif buff_type == 'veinproof_armor':
+        if (
+            target.get('category') not in {'infantry', 'vehicles'}
+            or (target.get('category') == 'vehicles' and target.get('naval'))
+            or target.get('immune_to_veins')
+        ):
+            return False
+        values['ImmuneToVeins'] = 'yes'
     elif buff_type == 'amphibious':
         overrides = amphibious_drive_overrides(values, target)
         if not overrides:
@@ -258,8 +278,18 @@ def apply_unit_buff_value(values, target, buff_type, count):
         return False
     return True
 
+
 def apply_weapon_buff_value(values, base_stats, buff_type, count):
-    if buff_type == 'damage' and base_stats.get('damage', 0) > 0:
+    if (
+        buff_type == 'burst_fire'
+        and base_stats.get('buff_safe', True)
+        and 2 <= base_stats.get('burst', 1) <= 4
+    ):
+        values['Burst'] = str(min(
+            int(base_stats['burst']) + max(0, int(count)),
+            int(base_stats['burst']) + 3,
+        ))
+    elif buff_type == 'damage' and base_stats.get('damage', 0) > 0:
         base_damage = int(round(base_stats['damage']))
         values['Damage'] = str(stacked_weapon_damage(base_damage, count))
     elif buff_type == 'range' and base_stats.get('range', 0) > 0:

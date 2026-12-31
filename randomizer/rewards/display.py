@@ -206,11 +206,14 @@ HOUSE_CATEGORY_SUFFIXES = {
 # CountryType Veteran* lists because the engine exposes no per-type equivalent.
 HOUSE_SCOPED_BUFF_TYPES = {'production', 'veteran'}
 HOUSE_WIDE_BUFF_TYPES = {'production'}
-WEAPON_STAT_BUFF_TYPES = {'damage', 'range', 'reload', 'area'}
+WEAPON_STAT_BUFF_TYPES = {
+    'damage', 'range', 'reload', 'area', 'burst_fire',
+}
 UNIT_STAT_BUFF_TYPES = {
     'health', 'sight', 'ammo', 'passenger_capacity', 'open_topped',
     'self_healing', 'self_healing_cap', 'self_healing_rate', 'cloak',
-    'sensors', 'amphibious', 'rapid_rearm',
+    'sensors', 'amphibious', 'rapid_rearm', 'tiberium_adaptation',
+    'hazmat_equipment', 'veinproof_armor',
 }
 MAP_GUARDED_BUFF_TYPES = WEAPON_STAT_BUFF_TYPES | UNIT_STAT_BUFF_TYPES
 CLONE_REQUIRED_BUFF_TYPES = (
@@ -404,8 +407,11 @@ def _uncached_buff_stack_limit(reward):
         return movement_speed_stack_limit(target) or configured
     if buff_type in {
         'open_topped', 'cloak', 'sensors', 'veteran', 'amphibious',
+        'tiberium_adaptation', 'hazmat_equipment', 'veinproof_armor',
     }:
         return 1
+    if buff_type == 'burst_fire':
+        return max(1, int(BUFF_EFFECTS['burst_fire']['stack_limit']))
     return None
 
 
@@ -695,6 +701,12 @@ def buff_effect_lines(
             lambda base: base + stacking_amount('area', count), unit=' cells',
         )
 
+    if buff_type == 'burst_fire':
+        return weapon_text(
+            'Burst size', 'burst', lambda base: int(base) + count,
+            unit=' shots',
+        )
+
     if buff_type == 'ammo':
         increase = int(stacking_amount('ammo', count))
         base_ammo = int(target.get('ammo', 0))
@@ -746,6 +758,12 @@ def buff_effect_lines(
         )
     if buff_type == 'amphibious':
         return [stacked(f'{prefix}Amphibious movement enabled')]
+    if buff_type == 'tiberium_adaptation':
+        return [stacked(f'{prefix}Heals while standing in Tiberium')]
+    if buff_type == 'hazmat_equipment':
+        return [stacked(f'{prefix}Immune to Tiberium and Tiberium gas damage')]
+    if buff_type == 'veinproof_armor':
+        return [stacked(f'{prefix}Immune to vein creature attacks')]
     if buff_type == 'cloak':
         return [stacked(f'{prefix}Cloaking enabled')]
     if buff_type == 'sensors':

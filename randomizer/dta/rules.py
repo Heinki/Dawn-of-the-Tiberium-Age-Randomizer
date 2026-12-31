@@ -298,6 +298,7 @@ def techno_catalogue():
                     'id': weapon_id,
                     'damage': numeric_value(weapon_values, 'Damage'),
                     'rof': numeric_value(weapon_values, 'ROF'),
+                    'burst': max(1, numeric_value(weapon_values, 'Burst', 1)),
                     'range': decimal_value(weapon_values, 'Range'),
                     'warhead': warhead_id,
                     'area_spread': area_spread,
@@ -350,6 +351,15 @@ def techno_catalogue():
                     'yes', 'true', '1',
                 },
                 'self_healing': values.get('SelfHealing', '').casefold() in {
+                    'yes', 'true', '1',
+                },
+                'tiberium_heal': values.get('TiberiumHeal', '').casefold() in {
+                    'yes', 'true', '1',
+                },
+                'tiberium_proof': values.get('TiberiumProof', '').casefold() in {
+                    'yes', 'true', '1',
+                },
+                'immune_to_veins': values.get('ImmuneToVeins', '').casefold() in {
                     'yes', 'true', '1',
                 },
                 'trainable': values.get(
