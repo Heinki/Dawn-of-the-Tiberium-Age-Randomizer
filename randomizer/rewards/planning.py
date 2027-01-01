@@ -3,7 +3,7 @@
 import random
 
 from randomizer.progression.grid import grid_opening_mission_codes
-from randomizer.rewards.rules import tech_ids_for_rewards
+from randomizer.rewards.rules import tech_ids_for_rewards, unlocked_reward_tech_ids
 from randomizer.rewards.access_limits import normalize_access_limits
 from randomizer.rewards.catalogue import (
     ALWAYS_AVAILABLE_TECH_IDS,
@@ -105,7 +105,6 @@ def plan_seed_rewards(
     }
     reward_metadata = {}
     buff_eligible_unit_ids = set(seed_unlocked_tech_ids)
-    buff_equivalents_by_unit = {}
 
     def equivalent_access_ids_for_tech_ids(tech_ids):
         if not collapse_equivalent_access:
@@ -125,18 +124,6 @@ def plan_seed_rewards(
         for code in mission_codes
     }
     global_index = 0
-
-    def track_buff_target_access(unit):
-        if not unit or unit in buff_equivalents_by_unit:
-            return
-        equivalents = (
-            unit_role_equivalents(unit)
-            if share_role_buffs
-            else frozenset((unit,))
-        )
-        buff_equivalents_by_unit[unit] = equivalents
-        if not equivalents.isdisjoint(seed_unlocked_tech_ids):
-            buff_eligible_unit_ids.add(unit)
 
     def reward_prerequisites_met(reward):
         metadata = reward_metadata.get(id(reward), {})
@@ -257,9 +244,9 @@ def plan_seed_rewards(
         for reward in initial_rewards
         if not is_max_rewards_achieved_reward(reward)
     )
-    seed_unlocked_tech_ids.update(
-        tech_ids_for_rewards(canonical_initial_rewards)
-    )
+    initial_tech_ids = unlocked_reward_tech_ids(canonical_initial_rewards)
+    seed_unlocked_tech_ids.update(initial_tech_ids)
+    buff_eligible_unit_ids.update(initial_tech_ids)
     for reward in canonical_initial_rewards:
         if reward.get('kind') == 'buff':
             count_key = buff_count_key(reward)
@@ -289,9 +276,7 @@ def plan_seed_rewards(
         for reward in reserved_rewards
         if not is_max_rewards_achieved_reward(reward)
     )
-    reserved_tech_ids = set(tech_ids_for_rewards(
-        canonical_reserved_rewards
-    ))
+    reserved_tech_ids = unlocked_reward_tech_ids(canonical_reserved_rewards)
     reserved_access_equivalent_ids = equivalent_access_ids_for_tech_ids(
         reserved_tech_ids
     )
@@ -389,9 +374,6 @@ def plan_seed_rewards(
                         else None
                     ),
                 }
-                track_buff_target_access(unit)
-                for required_unit_id in metadata['required_any']:
-                    track_buff_target_access(required_unit_id)
                 reward_metadata[id(reward)] = metadata
                 if reward.get('kind') != 'buff':
                     continue
@@ -749,7 +731,6 @@ def plan_seed_rewards(
                     reward.get('unit'),
                     str(reward.get('superweapon') or '').upper(),
                 ))
-                track_buff_target_access(reward.get('unit'))
             configured_buff_metadata = tuple(configured_buff_metadata)
         return configured_buff_metadata
 
@@ -1079,14 +1060,13 @@ def plan_seed_rewards(
         if reward is not None:
             record_access_reward(reward)
             plan[code][slot_index] = reward
-            unlocked_tech_ids = tech_ids_for_rewards([reward])
+            unlocked_tech_ids = (
+                tech_ids_for_rewards([reward]) if reward.get('kind') != 'buff' else set()
+            )
             if not unlocked_tech_ids.issubset(seed_unlocked_tech_ids):
                 new_tech_ids = unlocked_tech_ids - seed_unlocked_tech_ids
                 seed_unlocked_tech_ids.update(unlocked_tech_ids)
                 buff_eligible_unit_ids.update(new_tech_ids)
-                for unit, equivalents in buff_equivalents_by_unit.items():
-                    if not new_tech_ids.isdisjoint(equivalents):
-                        buff_eligible_unit_ids.add(unit)
                 balanced_target_groups_by_pool_id.clear()
                 weighted_remaining_targets.clear()
             if (
