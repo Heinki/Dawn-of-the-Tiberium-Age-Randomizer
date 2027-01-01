@@ -80,10 +80,11 @@ class GridAccessController:
         grid = self.state.get('grid', {})
         if code not in grid.get('nodes', {}):
             return ''
-        node = grid['nodes'][code]
-        required = code in required_goals(grid)
-        lines = [f'Required Victory Mission: {"Yes" if required else "No"}',
-                 f'Status: {node.get("state", LOCKED).title()}']
+        state = grid['nodes'][code].get('state', LOCKED)
+        lines = [f'Status: {state.title()}']
+        if state != LOCKED or not self.grid_mission_names_hidden():
+            required = code in required_goals(grid)
+            lines.insert(0, f'Required Victory Mission: {"Yes" if required else "No"}')
         access = self.grid_access_contract()
         if access and access['mode'] != 'Standard':
             projection = self.grid_key_projection()
@@ -106,7 +107,7 @@ class GridAccessController:
                               'Key received: ' + ('Yes' if name in projection['received_names'] else 'No')))
             else:
                 lines.append('Starting mission: no key required')
-        elif node.get('state') == LOCKED:
+        elif state == LOCKED:
             lines.append('Complete an orthogonally neighboring mission to unlock access.')
         return '\n'.join(lines)
 

@@ -167,6 +167,9 @@ class ProgressionController(GridAccessController):
         lookup = self.mission_lookup()
         selected_code = self.selected_mission_code()
         search_codes = self.mission_search_codes()
+        canvas_color = self.ui_palette()['canvas']
+        hide_locked = self.grid_mission_names_hidden()
+        goals = set(required_goals(grid))
         codes = list(mission_codes) if mission_codes is not None else list(self.grid_tile_widgets)
         for code in codes:
             widgets = self.grid_tile_widgets.get(code)
@@ -174,16 +177,17 @@ class ProgressionController(GridAccessController):
                 continue
             mission = lookup.get(code, {})
             state = states.get(code, GRID_LOCKED)
-            if self.grid_mission_names_hidden() and state == GRID_LOCKED:
+            if hide_locked and state == GRID_LOCKED:
                 widgets['tile'].grid()
                 background, foreground = '#3f454b', '#d4d8dc'
                 for widget in widgets.values():
                     widget.configure(cursor='arrow')
+                    widget.mission_tooltip.hide()
                     widget.mission_tooltip.text = ''
                 widgets['tile'].configure(
                     background=background,
                     highlightthickness=3,
-                    highlightbackground=self.ui_palette()['canvas'],
+                    highlightbackground=canvas_color,
                 )
                 widgets['selection'].configure(background=background)
                 widgets['selection'].grid_configure(padx=0, pady=0)
@@ -195,6 +199,7 @@ class ProgressionController(GridAccessController):
                     foreground=foreground,
                 )
                 continue
+            is_goal = code in goals
             widgets['tile'].grid()
             for widget in widgets.values():
                 widget.configure(cursor='hand2')
@@ -240,7 +245,6 @@ class ProgressionController(GridAccessController):
                 background, foreground = faction_color, '#ffffff'
                 state_label = ''
                 banner_color = faction_color
-            is_goal = code in required_goals(grid)
             hover_highlight = code in getattr(self, 'unlock_hover_grid_codes', set())
             widgets['tile'].configure(
                 background='#d6ad37' if is_goal else background,
@@ -250,7 +254,7 @@ class ProgressionController(GridAccessController):
                     if code in search_codes
                     else '#45ef7a'
                     if hover_highlight
-                    else self.ui_palette()['canvas']
+                    else canvas_color
                 ),
             )
             widgets['selection'].configure(
@@ -288,8 +292,7 @@ class ProgressionController(GridAccessController):
                 code = self.missions[index]['code']
             except (IndexError, TypeError):
                 return
-            grid = self.state.get('grid', {})
-            if self.sync_grid_progression().get(code) == GRID_LOCKED and code not in required_goals(grid) and (self.grid_access_contract() or {}).get('mode', 'Standard') == 'Standard':
+            if self.sync_grid_progression().get(code) == GRID_LOCKED:
                 return
         previous_code = self.selected_mission_code()
         self.selected_index.set(index)
