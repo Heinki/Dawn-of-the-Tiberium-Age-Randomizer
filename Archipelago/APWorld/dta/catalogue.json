@@ -66,6 +66,13 @@
       "id": 81063946
     },
     {
+      "name": "A-10 Warthog (A10) Rapid Rearm I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067226
+    },
+    {
       "name": "A-10 Warthog (A10) Rapid Regeneration I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -129,11 +136,11 @@
       "id": 81065439
     },
     {
-      "name": "Advanced Guard Tower (ATWR) Blast Expansion I",
+      "name": "Advanced Guard Tower (ATWR) Burst Fire I",
       "classification": "useful",
       "category": "unit_buffs",
       "repeatable": true,
-      "id": 81066041
+      "id": 81067227
     },
     {
       "name": "Advanced Guard Tower (ATWR) Drill I",
@@ -1529,6 +1536,13 @@
       "id": 81063997
     },
     {
+      "name": "Apache (APACHE) Rapid Rearm I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067228
+    },
+    {
       "name": "Apache (APACHE) Rapid Regeneration I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -2192,13 +2206,6 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065468
-    },
-    {
-      "name": "Camouflaged Pill Box (RAHBOX) Blast Expansion I",
-      "classification": "useful",
-      "category": "unit_buffs",
-      "repeatable": true,
-      "id": 81066791
     },
     {
       "name": "Camouflaged Pill Box (RAHBOX) Drill I",
@@ -3046,13 +3053,6 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065628
-    },
-    {
-      "name": "Cyborg (CYBORG) Blast Expansion I",
-      "classification": "useful",
-      "category": "unit_buffs",
-      "repeatable": true,
-      "id": 81066792
     },
     {
       "name": "Cyborg (CYBORG) Drill I",
@@ -4301,13 +4301,6 @@
       "id": 81066100
     },
     {
-      "name": "Flame Tank (FTNK) Burst Fire I",
-      "classification": "useful",
-      "category": "unit_buffs",
-      "repeatable": true,
-      "id": 81066919
-    },
-    {
       "name": "Flame Tank (FTNK) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -4880,6 +4873,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064088
+    },
+    {
+      "name": "GDI Mammoth Tank (HTNK) Blast Expansion I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067229
     },
     {
       "name": "GDI Mammoth Tank (HTNK) Burst Fire I",
@@ -6548,13 +6548,6 @@
       "id": 81064128
     },
     {
-      "name": "Hind (HIND) Blast Expansion I",
-      "classification": "useful",
-      "category": "unit_buffs",
-      "repeatable": true,
-      "id": 81066131
-    },
-    {
       "name": "Hind (HIND) Burst Fire I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -6588,6 +6581,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064131
+    },
+    {
+      "name": "Hind (HIND) Rapid Rearm I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067230
     },
     {
       "name": "Hind (HIND) Rapid Regeneration I",
@@ -7500,6 +7500,13 @@
       "id": 81064167
     },
     {
+      "name": "Longbow (HELI) Rapid Rearm I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067231
+    },
+    {
       "name": "Longbow (HELI) Rapid Regeneration I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -7766,6 +7773,13 @@
       "id": 81064180
     },
     {
+      "name": "MIG (MIG) Blast Expansion I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067232
+    },
+    {
       "name": "MIG (MIG) Burst Fire I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -7806,6 +7820,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064184
+    },
+    {
+      "name": "MIG (MIG) Rapid Rearm I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067233
     },
     {
       "name": "MIG (MIG) Rapid Regeneration I",
@@ -10524,6 +10545,13 @@
       "id": 81064283
     },
     {
+      "name": "Orca (ORCA) Rapid Rearm I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067234
+    },
+    {
       "name": "Orca (ORCA) Rapid Regeneration I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -10914,13 +10942,6 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065519
-    },
-    {
-      "name": "Pill Box (RAPBOX) Blast Expansion I",
-      "classification": "useful",
-      "category": "unit_buffs",
-      "repeatable": true,
-      "id": 81066801
     },
     {
       "name": "Pill Box (RAPBOX) Drill I",
@@ -12295,6 +12316,13 @@
       "id": 81065538
     },
     {
+      "name": "SAM Site (SAM) Burst Fire I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067235
+    },
+    {
       "name": "SAM Site (SAM) Drill I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -13252,6 +13280,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81064374
+    },
+    {
+      "name": "Soviet Mammoth Tank (4TNK) Blast Expansion I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067236
     },
     {
       "name": "Soviet Mammoth Tank (4TNK) Burst Fire I",
@@ -16418,6 +16453,13 @@
       "id": 81065403
     },
     {
+      "name": "Yak (YAK) Rapid Rearm I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067237
+    },
+    {
       "name": "Yak (YAK) Rapid Regeneration I",
       "classification": "useful",
       "category": "unit_buffs",
@@ -16465,6 +16507,13 @@
       "category": "unit_buffs",
       "repeatable": true,
       "id": 81065407
+    },
+    {
+      "name": "Yak (YAK) Weapon Tuning I",
+      "classification": "useful",
+      "category": "unit_buffs",
+      "repeatable": true,
+      "id": 81067238
     }
   ],
   "missions": [
@@ -18135,20 +18184,6 @@
       ]
     },
     {
-      "code": "COOP_DISTANT_THUNDER",
-      "title": "[2] Distant Thunder [COOP_DISTANT_THUNDER]",
-      "side": "Soviet",
-      "reward_multiplier": 1,
-      "checks": [
-        {
-          "id": "victory",
-          "name": "Mission Complete",
-          "hint": "Win the mission.",
-          "maximum_slots": 30
-        }
-      ]
-    },
-    {
       "code": "COOP_DOUBLE_TEAM",
       "title": "[2] Double Team [COOP_DOUBLE_TEAM]",
       "side": "GDI",
@@ -18975,7 +19010,7 @@
       ]
     }
   ],
-  "catalogue_checksum": "7d3b5e88d755f3d5aad185ff9ab9701d99db758e0ae3f62846fd85a76d1d2e6a",
+  "catalogue_checksum": "0cb7a71039b708aea642e6d94b15b6fbbec10147f4994c2c93c564f6df7ba867",
   "locations": [
     {
       "name": "Tutorial Mission 1 - Mission Complete - Reward 1",
@@ -59084,216 +59119,6 @@
       "name": "[2] Disguised Manipulation [COOP_DISGUISED_MANIPULATION] - Mission Complete - Reward 30",
       "id": 81135981,
       "mission": "COOP_DISGUISED_MANIPULATION",
-      "check": "victory",
-      "slot": 30
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 1",
-      "id": 81135892,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 1
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 2",
-      "id": 81135893,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 2
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 3",
-      "id": 81135894,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 3
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 4",
-      "id": 81135895,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 4
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 5",
-      "id": 81135896,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 5
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 6",
-      "id": 81135897,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 6
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 7",
-      "id": 81135898,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 7
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 8",
-      "id": 81135899,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 8
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 9",
-      "id": 81135900,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 9
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 10",
-      "id": 81135901,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 10
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 11",
-      "id": 81135902,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 11
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 12",
-      "id": 81135903,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 12
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 13",
-      "id": 81135904,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 13
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 14",
-      "id": 81135905,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 14
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 15",
-      "id": 81135906,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 15
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 16",
-      "id": 81135907,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 16
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 17",
-      "id": 81135908,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 17
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 18",
-      "id": 81135909,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 18
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 19",
-      "id": 81135910,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 19
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 20",
-      "id": 81135911,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 20
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 21",
-      "id": 81135912,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 21
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 22",
-      "id": 81135913,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 22
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 23",
-      "id": 81135914,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 23
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 24",
-      "id": 81135915,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 24
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 25",
-      "id": 81135916,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 25
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 26",
-      "id": 81135917,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 26
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 27",
-      "id": 81135918,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 27
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 28",
-      "id": 81135919,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 28
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 29",
-      "id": 81135920,
-      "mission": "COOP_DISTANT_THUNDER",
-      "check": "victory",
-      "slot": 29
-    },
-    {
-      "name": "[2] Distant Thunder [COOP_DISTANT_THUNDER] - Mission Complete - Reward 30",
-      "id": 81135921,
-      "mission": "COOP_DISTANT_THUNDER",
       "check": "victory",
       "slot": 30
     },

@@ -1239,14 +1239,18 @@ def _target_with_effective_rules(target, values, *, source_sections=None):
     ):
         if rule_key in values:
             effective[output_key] = values[rule_key]
-    if 'Naval' in values:
-        effective['naval'] = str(values['Naval']).casefold() in {
-            'yes', 'true', '1',
-        }
-    if 'IsDropship' in values:
-        effective['is_dropship'] = str(values['IsDropship']).casefold() in {
-            'yes', 'true', '1',
-        }
+    flag_values = {key.casefold(): value for key, value in values.items()}
+    for stat, rule in (
+        ('naval', 'naval'),
+        ('is_dropship', 'isdropship'),
+        ('tiberium_heal', 'tiberiumheal'),
+        ('tiberium_proof', 'tiberiumproof'),
+        ('immune_to_veins', 'immunetoveins'),
+    ):
+        if rule in flag_values:
+            effective[stat] = str(flag_values[rule]).strip().casefold() in {
+                'yes', 'true', '1',
+            }
     return effective
 
 
@@ -1672,6 +1676,8 @@ def unit_specific_buff_rules(
     native identities can opt out of cloning when exact-type Events require
     the player to build that original type.
     """
+    from randomizer.rewards.dta_definitions import linked_buff_variant_ids
+
     source = mission_source_path(mission.get('scenario'))
     installed = ini_sections(GAME_ROOT / 'INI' / 'Rules.ini')
     authored = ini_sections(source) if source_sections is None else source_sections
@@ -1808,7 +1814,15 @@ def unit_specific_buff_rules(
             }
         ):
             continue
-        counts_by_unit.setdefault(unit_id, Counter())[buff_type] += 1
+        # Campaign, co-op and skirmish use the same reward identity for
+        # faction aliases. Their access and ownership checks still run below.
+        recipients = (
+            linked_buff_variant_ids(unit_id)
+            if reward.get('kind') == 'buff' and not reward.get('mission_assistance')
+            else (unit_id,)
+        )
+        for recipient in sorted(recipients):
+            counts_by_unit.setdefault(recipient, Counter())[buff_type] += 1
     for buff_type, level in dict(shop_global_buff_levels or {}).items():
         if buff_type in {
             'shop_production', 'shop_cost', 'shop_speed', 'shop_armor',

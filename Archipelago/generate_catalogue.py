@@ -35,9 +35,10 @@ def main():
     from randomizer.coop.catalogue import discover_coop_missions, eligible
     native = discover_coop_missions(GAME_ROOT)
     generation_snapshot = {
-        "schema_version": 1,
+        "schema_version": 2,
         "catalogue_checksum": snapshot["catalogue_checksum"],
         "techno_catalogue": techno_catalogue(),
+        "enhanced_techno_catalogue": techno_catalogue(enhanced=True),
         "missions": parse_missions(BATTLE_CLIENT_INI) + [mission for count in (2, 3, 4) for mission in eligible(native, count)],
     }
     GENERATION_SNAPSHOT_PATH.write_text(

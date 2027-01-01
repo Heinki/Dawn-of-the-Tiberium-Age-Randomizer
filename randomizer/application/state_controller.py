@@ -72,6 +72,7 @@ from ._dependencies import (
     write_portable_settings,
 )
 
+from randomizer.config.player import normalize_mission_exclusions
 from randomizer.generation.state_controller import (
     GenerationSettings, disabled_enemy_scaling_settings,
 )
@@ -732,8 +733,7 @@ class StateController(GenerationSettings):
         if not path:
             return
         try:
-            self.save_current_launcher_config()
-            write_portable_settings(path, self.config)
+            write_portable_settings(path, self.settings_for_export())
         except Exception as exc:
             log_event(
                 'portable_settings_save_failed',
@@ -795,8 +795,9 @@ class StateController(GenerationSettings):
 
     def apply_portable_settings(self, config):
         """Apply one validated portable config to every live setting control."""
+        generation = config.setdefault('generation', {})
+        normalize_mission_exclusions(generation)
         self.config = config
-        generation = self.config.get('generation', {})
         if generation.get('reward_mode') == 'Chaos (Experimental)':
             generation['reward_mode'] = 'Chaos'
         reward_settings = self.config_reward_settings()

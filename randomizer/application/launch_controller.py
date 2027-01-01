@@ -1230,19 +1230,6 @@ throw "Map $name was not found in expandmo*.mix"
                     }
                     variant['_runtime_canonical'] = True
                     active_rewards.append(variant)
-            linked_buff_rewards = []
-            for reward in active_rewards:
-                if reward.get('kind') != 'buff':
-                    continue
-                source_id = str(reward.get('unit') or '').upper()
-                for variant_id in sorted(
-                    linked_buff_variant_ids(source_id) - {source_id}
-                ):
-                    variant = dict(reward)
-                    variant['unit'] = variant_id
-                    variant['_runtime_canonical'] = True
-                    linked_buff_rewards.append(variant)
-            active_rewards.extend(linked_buff_rewards)
             paradrop_unit_ids = active_paradrop_unit_ids(active_rewards)
             source_lines = mission_source_lines(scenario)
             essential_access_rules = {}

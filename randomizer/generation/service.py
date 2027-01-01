@@ -2,7 +2,7 @@
 
 from copy import deepcopy
 
-from randomizer.config.player import DEFAULT_CONFIG, deep_merge
+from randomizer.config.player import DEFAULT_CONFIG, deep_merge, normalize_mission_exclusions
 from randomizer.missions.catalogue import (
     filter_missions_by_build_settings, mission_matches_campaign,
 )
@@ -64,6 +64,7 @@ class RunGenerator(SeedGeneration, RewardGeneration, GenerationSettings, Startin
     def generate(self, seed):
         config = self.config
         generation = config['generation']
+        normalize_mission_exclusions(generation)
         mode = config['progression_mode']
         campaign = config['campaign_filter']
         cooperative = bool(config.get('coop_mode'))
@@ -84,7 +85,7 @@ class RunGenerator(SeedGeneration, RewardGeneration, GenerationSettings, Startin
                 'include_operation_missions', 'prioritize_no_build_missions',
             )
         }
-        excluded = {str(code).upper() for code in generation['excluded_mission_codes']}
+        excluded = set(generation['excluded_mission_codes'])
         missions = [mission for mission in self.missions
                     if mission['code'].upper() not in excluded
                     and (campaign == CAMPAIGN_FILTERS[0]
@@ -95,6 +96,10 @@ class RunGenerator(SeedGeneration, RewardGeneration, GenerationSettings, Startin
             include_no_build_production=mission_settings['include_no_build_production_missions'],
             include_operation_missions=mission_settings['include_operation_missions'],
         )
+        included = generation.get('included_mission_codes')
+        if mode == 'Grid Mode' and included is not None:
+            allowed = set(included)
+            missions = [mission for mission in missions if mission['code'].upper() in allowed]
         if not missions:
             raise ValueError('Selected settings leave no missions to generate.')
         if cooperative and type(config['mission_goal']) is int and config['mission_goal'] > 0:

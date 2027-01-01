@@ -556,7 +556,10 @@ def buff_effect_lines(
 
     def weapon_text(label, field, calculator, minimum=0, unit='', show_base=True):
         pairs = {}
-        for weapon, stats in target.get('weapons', {}).items():
+        weapons = target.get('weapons_by_buff_type', {}).get(
+            buff_type, target.get('weapons', {})
+        )
+        for weapon, stats in weapons.items():
             base = float(stats.get(field, 0))
             if base <= minimum or not stats.get('buff_safe', True):
                 continue

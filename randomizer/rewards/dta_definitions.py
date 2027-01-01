@@ -286,9 +286,6 @@ _DEFENSE_RECORDS = tuple(
 
 def _allowed_buff_types(record):
     allowed = ['production']
-    mobile_unit = record.get('category') in {
-        'infantry', 'vehicles', 'aircraft',
-    }
     ground_unit = record.get('category') == 'infantry' or (
         record.get('category') == 'vehicles' and not record.get('naval')
     )
@@ -330,17 +327,6 @@ def _allowed_buff_types(record):
         weapon.get('range', 0) > 0 for weapon in weapons
     ):
         allowed.append('range')
-    offensive_weapons = tuple(
-        weapon for weapon in weapons if weapon.get('damage', 0) > 0
-    )
-    if any(
-        weapon.get('warhead')
-        and weapon.get('area_spread', 0) >= float(
-            BUFF_EFFECTS['area']['minimum_native_spread']
-        )
-        for weapon in offensive_weapons
-    ):
-        allowed.append('area')
     if record['id'] == 'DTRK':
         # Its zero-damage Suicide weapon creates a damaging Art.ini animation.
         # Player clones get private blast animations for these two rewards.
@@ -397,11 +383,26 @@ def _allowed_buff_types(record):
         and not record.get('immune_to_veins')
     ):
         allowed.append('veinproof_armor')
-    if mobile_unit and any(
-        2 <= weapon.get('burst', 1) <= 4 for weapon in weapons
-    ):
-        allowed.append('burst_fire')
     return allowed
+
+
+def _area_and_burst_weapons(record):
+    weapons = {
+        name: stats for name, stats in record.get('weapons', {}).items()
+        if stats.get('buff_safe', True)
+    }
+    minimum_spread = float(BUFF_EFFECTS['area']['minimum_native_spread'])
+    return {
+        'area': {
+            name: stats for name, stats in weapons.items()
+            if stats.get('damage', 0) > 0 and stats.get('warhead')
+            and stats.get('area_spread', 0) >= minimum_spread
+        },
+        'burst_fire': {
+            name: stats for name, stats in weapons.items()
+            if 2 <= stats.get('burst', 1) <= 4
+        },
+    }
 
 
 BUFF_TARGETS = dict(_GLOBAL_BUFF_TARGET)
@@ -485,6 +486,33 @@ for _record in _DEFENSE_RECORDS:
         'naval': False,
         'special_reward': False,
     }
+
+def classic_campaign_available():
+    from randomizer.core.paths import BATTLE_CLIENT_INI
+    from randomizer.missions.catalogue import parse_missions
+
+    return any(not mission['required_addon'] for mission in parse_missions(BATTLE_CLIENT_INI))
+
+
+# Progression skirmishes use Enhanced rules. Keep Classic-only weapons in
+# the catalogue when the installed campaign includes a Classic mission.
+_weapon_catalogues = [{record['id']: record for record in techno_catalogue(enhanced=True)}]
+if classic_campaign_available():
+    _weapon_catalogues.append({record['id']: record for record in techno_catalogue()})
+
+for _unit_id, _target in BUFF_TARGETS.items():
+    if _unit_id == PLAYER_ARMY_ID:
+        continue
+    _weapons_by_buff = {}
+    for _catalogue in _weapon_catalogues:
+        for _buff_type, _weapons in _area_and_burst_weapons(_catalogue.get(_unit_id, {})).items():
+            if _weapons:
+                _weapons_by_buff.setdefault(_buff_type, _weapons)
+    _target['weapons_by_buff_type'] = _weapons_by_buff
+    _target['allowed_buff_types'].extend(
+        buff_type for buff_type in _weapons_by_buff
+        if buff_type not in _target['allowed_buff_types']
+    )
 
 _GLOBAL_BUFF_REWARDS = [
     {

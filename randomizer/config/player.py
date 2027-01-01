@@ -59,6 +59,23 @@ def deep_merge(defaults, loaded):
     return merged
 
 
+MISSION_EXCLUSION_KEYS = ('excluded_mission_codes',)
+
+
+def normalize_mission_exclusions(generation):
+    """Normalize mission codes in shared settings and server seeds."""
+    if not isinstance(generation, dict):
+        raise ValueError('Generation settings must be an object.')
+    keys = MISSION_EXCLUSION_KEYS
+    if 'included_mission_codes' in generation:
+        keys = (*keys, 'included_mission_codes')
+    for key in keys:
+        values = generation.get(key, [])
+        if not isinstance(values, list) or any(not isinstance(code, str) for code in values):
+            raise ValueError(f'{key} must be a list of mission codes.')
+        generation[key] = sorted({code.strip().upper() for code in values if code.strip()})
+
+
 def migrate_loaded_config(loaded):
     """Migrate persisted options without restoring old user toggles."""
     if not isinstance(loaded, dict):

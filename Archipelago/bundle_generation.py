@@ -57,15 +57,20 @@ def frozen_techno_records(techno_records):
     )
 
 
-def generation_files(techno_records):
+def generation_files(techno_records, enhanced_records, classic_campaign):
     """Yield deterministic archive entries for the source dependency closure."""
     techno_records = frozen_techno_records(techno_records)
+    enhanced_records = frozen_techno_records(enhanced_records)
     pending = ['randomizer.generation.service', 'Archipelago.run_manifest']
     seen = set()
     output = {
         'dta/_vendor/__init__.py': b'',
         'dta/_vendor/randomizer/dta/_generation_techno.py':
-            ('RECORDS = ' + pprint.pformat(techno_records, sort_dicts=True) + '\n').encode('utf-8'),
+            (
+                'RECORDS = ' + pprint.pformat(techno_records, sort_dicts=True) + '\n'
+                + 'ENHANCED_RECORDS = ' + pprint.pformat(enhanced_records, sort_dicts=True) + '\n'
+                + f'CLASSIC_CAMPAIGN = {classic_campaign!r}\n'
+            ).encode('utf-8'),
     }
     while pending:
         module = pending.pop()
@@ -84,7 +89,19 @@ def generation_files(techno_records):
         tree = ast.parse(source)
         if module == 'randomizer.dta.rules':
             node = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'techno_catalogue')
-            node.body = ast.parse('from ._generation_techno import RECORDS\nreturn RECORDS').body
+            node.body = ast.parse(
+                'from ._generation_techno import RECORDS, ENHANCED_RECORDS\n'
+                'return ENHANCED_RECORDS if enhanced else RECORDS'
+            ).body
+        if module == 'randomizer.rewards.dta_definitions':
+            node = next(
+                node for node in tree.body
+                if isinstance(node, ast.FunctionDef) and node.name == 'classic_campaign_available'
+            )
+            node.body = ast.parse(
+                'from randomizer.dta._generation_techno import CLASSIC_CAMPAIGN\n'
+                'return CLASSIC_CAMPAIGN'
+            ).body
 
         package = parts if is_package else parts[:-1]
         for node in ast.walk(tree):

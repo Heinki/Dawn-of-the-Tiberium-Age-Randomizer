@@ -207,11 +207,15 @@ def installed_effective_sections(enhanced=False):
     }
 
 
-@lru_cache(maxsize=1)
-def techno_catalogue():
-    """Build the DTA catalogue from the installed consolidated Rules.ini."""
+@lru_cache(maxsize=2)
+def techno_catalogue(enhanced=False):
+    """Build the DTA catalogue from the installed rules for a game mode."""
     sections = ini_sections(GAME_ROOT / 'INI' / 'Rules.ini')
-    sections = _merge_sections(sections, player_unit_rule_overlays())
+    overlay = (
+        ini_sections(GAME_ROOT / 'INI' / 'Enhance.ini')
+        if enhanced else player_unit_rule_overlays()
+    )
+    sections = _merge_sections(sections, overlay)
     records = []
     for list_name, category in TYPE_LISTS.items():
         for roster_key, type_id in sections.get(list_name, {}).items():

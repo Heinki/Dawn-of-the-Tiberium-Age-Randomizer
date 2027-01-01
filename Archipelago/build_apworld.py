@@ -46,7 +46,7 @@ def build(output_directory: Path) -> Path:
     generation_snapshot = json.loads(
         GENERATION_SNAPSHOT.read_text(encoding='utf-8')
     )
-    if generation_snapshot.get('schema_version') != 1:
+    if generation_snapshot.get('schema_version') != 2:
         raise ValueError('Unsupported APWorld generation snapshot schema.')
     if (
         generation_snapshot.get('catalogue_checksum')
@@ -58,9 +58,12 @@ def build(output_directory: Path) -> Path:
             'directory before building.'
         )
     techno_records = generation_snapshot.get('techno_catalogue')
+    enhanced_records = generation_snapshot.get('enhanced_techno_catalogue')
     missions = generation_snapshot.get('missions')
     if not isinstance(techno_records, list) or not techno_records:
         raise ValueError('APWorld generation snapshot has no techno catalogue.')
+    if not isinstance(enhanced_records, list) or not enhanced_records:
+        raise ValueError('APWorld generation snapshot has no Enhanced techno catalogue.')
     if not isinstance(missions, list) or not missions:
         raise ValueError('APWorld generation snapshot has no missions.')
 
@@ -68,7 +71,9 @@ def build(output_directory: Path) -> Path:
     # Importing these modules is safe after replacing both live DTA readers.
     from randomizer.dta import rules as dta_rules
     from randomizer.missions import catalogue as mission_catalogue
-    dta_rules.techno_catalogue = lambda: frozen_techno_records(techno_records)
+    dta_rules.techno_catalogue = lambda enhanced=False: frozen_techno_records(
+        enhanced_records if enhanced else techno_records
+    )
     from randomizer.coop import catalogue as coop_catalogue
     native_missions = {mission['code']: mission for mission in missions if mission.get('coop_mode')}
     coop_catalogue.discover_coop_missions = lambda _root: list(native_missions.values())
@@ -81,7 +86,10 @@ def build(output_directory: Path) -> Path:
             'before building.'
         )
 
-    bundled_files = generation_files(techno_records)
+    classic_campaign = any(
+        not mission['required_addon'] for mission in missions if not mission.get('coop_mode')
+    )
+    bundled_files = generation_files(techno_records, enhanced_records, classic_campaign)
     missions_data = json.dumps(missions, sort_keys=True).encode('utf-8')
 
     output_directory = output_directory.resolve()

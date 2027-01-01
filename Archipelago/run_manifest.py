@@ -31,6 +31,8 @@ MANIFEST_SCHEMA_VERSION = 1
 GAMEPLAY_CONFIG_KEYS = (
     "seed",
     "campaign_filter",
+    "include_skirmishes",
+    "skirmish_factions",
     "mission_goal",
     "progression_mode",
     "grid_two_start_positions",
@@ -57,6 +59,7 @@ PLAYER_GENERATION_KEYS = {
     "include_operation_missions",
     "prioritize_no_build_missions",
     "excluded_mission_codes",
+    "included_mission_codes",
     "excluded_unit_access_ids",
     "excluded_superweapon_ids",
     "excluded_unit_buff_types",
