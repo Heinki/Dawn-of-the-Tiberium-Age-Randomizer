@@ -1952,10 +1952,10 @@ class CoopController:
             self._publish_coop_selection(self.selected_mission_code())
         return result
 
-    def select_grid_mission(self, index):
-        result = super().select_grid_mission(index)
-        if self.coop_enabled() and self.selected_index.get() == index:
-            self._publish_coop_selection(self.selected_mission_code())
+    def select_grid_mission(self, code):
+        result = super().select_grid_mission(code)
+        if self.coop_enabled() and self.selected_mission_code() == code:
+            self._publish_coop_selection(code)
         return result
 
     def poll_hook_log(self):
